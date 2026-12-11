@@ -498,12 +498,12 @@
       .zone b { color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
       .zone.total { background: rgba(185, 154, 112, 0.2); }
       @media (max-width: 700px) { .zones { grid-template-columns: 1fr 1fr; } }
-      .seq { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--noir-line); border: 1px solid var(--noir-line); list-style: none; margin: 0 0 26px; padding: 0; }
+      .seq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--noir-line); border: 1px solid var(--noir-line); list-style: none; margin: 0 0 26px; padding: 0; }
       .seq li { background: #0b0d12; padding: 20px 18px 22px; }
       .seq .s-no { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #B99A70; display: block; margin-bottom: 10px; }
       .seq h4 { color: #fff; font-size: 16.5px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.25; }
       .seq p { font-size: 13.5px; color: var(--blanc-2); font-weight: 300; line-height: 1.55; }
-      @media (max-width: 1080px) { .seq { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 1080px) { .seq { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 700px) { .seq { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 480px) { .seq { grid-template-columns: 1fr; } }
       .case-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; padding-bottom: 30px; }
@@ -918,6 +918,37 @@
       @media (max-width: 560px) {
         .exec-cutout { height: auto; width: min(92%, 380px); }
       }
+
+      /* ---------- parcours recruteur & variantes CV (audit ChatGPT) ---------- */
+      .rp-title { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--encre-2); font-weight: 600; margin-bottom: 16px; }
+      .rpath { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ligne); border: 1px solid var(--encre); margin-bottom: 34px; }
+      .rpath a { background: var(--papier); padding: 20px 20px 22px; text-decoration: none; display: block; transition: background 0.35s; }
+      .rpath a:hover { background: #fff; }
+      .rpath .rp-role { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-fonce); font-weight: 600; display: block; margin-bottom: 9px; }
+      .rpath h4 { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 7px; color: var(--encre); }
+      .rpath p { font-size: 13.5px; color: var(--encre-2); font-weight: 300; line-height: 1.55; }
+      .rpath .rp-go { display: block; margin-top: 11px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-fonce); font-weight: 600; }
+      @media (max-width: 980px) { .rpath { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .rpath { grid-template-columns: 1fr; } }
+      .cv-variants { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+      .cv-note { font-size: 13.5px; color: var(--encre-2); font-weight: 300; line-height: 1.6; max-width: 72ch; margin-bottom: 44px; }
+      .cv-note strong { color: var(--encre); font-weight: 600; }
+
+      /* ---------- mini-cas BIM — démonstration méthodologique ---------- */
+      .minicas { border: 1px dashed rgba(185, 154, 112, 0.6); background: rgba(185, 154, 112, 0.06); padding: 24px 24px 10px; margin-top: 28px; }
+      .minicas .mc-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #B99A70; font-weight: 600; display: block; margin-bottom: 10px; }
+      .minicas h4 { color: #fff; font-size: 19px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; line-height: 1.3; }
+      .minicas p { font-size: 14.5px; color: var(--blanc-2); font-weight: 300; line-height: 1.65; max-width: 74ch; margin-bottom: 14px; }
+      .minicas p strong { color: #fff; font-weight: 600; }
+
+      /* ---------- correctif débordement mobile : en-têtes de cartes outils ---------- */
+      .tool { min-width: 0; }
+      .tool h3 { min-width: 0; }
+      @media (max-width: 640px) {
+        .tool .t-head { flex-wrap: wrap; gap: 4px 12px; }
+        .tool .t-cat { white-space: normal; }
+        .tool h3 { overflow-wrap: break-word; }
+      }
     </style>
   </head>
 
@@ -947,7 +978,7 @@
       <div class="hero">
         <div class="wrap hero-in">
           <div class="hero-top mono">
-            <span class="avail">Mobile immédiatement</span>
+            <span class="avail">Disponibilité — à confirmer</span>
             <span>Marrakech · Safi — Maroc</span>
             <span>Planche 00 — Présentation</span>
           </div>
@@ -964,13 +995,13 @@
               <p class="hero-fonction">Senior Civil Engineer</p>
               <p class="hero-role mono">SENIOR OPC | AMO | MOEX | BIM</p>
               <p class="hero-line"><em>« Transformer la complexité technique en performance opérationnelle. »</em></p>
-              <p class="hero-desc">Je tiens les délais et les budgets de vos opérations : <strong>planning maîtrisé, coûts suivis au plus près, coordination sans clash</strong> — un pilotage par indicateurs (SPI / CPI), des écarts objectivés et des plans de rattrapage chiffrés, du premier planning à la réception.</p>
+              <p class="hero-desc"><strong>Senior OPC</strong> — je pilote les <strong>délais</strong> par le planning et la valeur acquise, je <strong>coordonne l'ensemble des corps d'état (TCE)</strong> et je <strong>maîtrise les écarts</strong> : chaque écart est objectivé (SPI / CPI), remonté à sa cause, puis traité par un plan de rattrapage dimensionné, du premier planning à la réception.</p>
               <div class="hero-proofs" aria-label="Preuves chiffrées">
                 <div><b>108 villas</b><span>Chrifia — suivi OPC en 3 zones, MOA CGI</span></div>
                 <div><b>7 M MAD</b><span>Projet OCP — BE &amp; contrôle qualité</span></div>
                 <div><b>BIM dès 2019</b><span>Offre BIM Autodesk — bureau MY INGR</span></div>
               </div>
-              <p class="hero-sign mono">Signature — OPC · Coordination BIM · Automatisation Python</p>
+              <p class="hero-sign mono">Signature — Pilotage délais · Coordination TCE · Maîtrise des écarts</p>
               <div class="hero-cta">
                 <a class="btn btn-solid" href="#projets">EXPLORE MY PROJECTS</a>
                 <a class="btn btn-ghost" href="data:application/octet-stream;base64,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" download="CV-Yassine-Chliyeh-OPC-BIM.pdf">DOWNLOAD MY CV</a>
@@ -980,7 +1011,7 @@
                 <div>Projet<b>Portfolio OPC / BIM</b></div>
                 <div>Indice<b>2027 — Rév. C</b></div>
                 <div>Format<b>Planches techniques</b></div>
-                <div>Statut<b>Disponible</b></div>
+                <div>Statut<b>À confirmer</b></div>
               </div>
               <p class="hero-mobility mono">Morocco <b>|</b> International Mobility</p>
             </div>
@@ -1065,12 +1096,12 @@
           <div class="sec-head rv"><span class="no mono">PLANCHE / 02</span><h2>Selected Projects</h2></div>
           <p class="sec-sub rv">Chaque opération est documentée comme une fiche technique : <strong>le rôle tenu, le périmètre, les outils utilisés et le résultat chiffré</strong> — la lecture qu'attend un recruteur OPC / BIM.</p>
 
-          <article class="fiche rv">
-            <div class="fiche-head mono"><span>Étude de cas EC-01 — Résidentiel</span><span class="statut">En cours — suivi OPC actif</span></div>
+          <article class="fiche rv" id="cas-chrifia">
+            <div class="fiche-head mono"><span>Étude de cas EC-01 — OPC · Résidentiel</span><span class="statut">En cours — suivi OPC actif</span></div>
             <div class="fiche-body">
               <h3>Complexe Résidentiel Chrifia — étude de cas OPC</h3>
               <div class="fiche-client">Maître d'ouvrage : CGI — Domaine Noria · Suivi OPC : EMI Ingénierie</div>
-              <p>Une opération suivie comme un cas d'école de pilotage : un diagnostic chiffré par la valeur acquise, un retard objectivé sur le planning, puis une décision de rattrapage dimensionnée — en cinq séquences.</p>
+              <p>Une opération suivie comme un cas d'école de pilotage, lue en <strong>six temps</strong> : contexte, planning, écarts, causes, plan d'action de rattrapage, suivi. Le retard est objectivé par la valeur acquise — et n'est jamais présenté comme résorbé tant que les relevés ne l'ont pas constaté.</p>
 
               <div class="zones" role="img" aria-label="Diagramme du programme : 108 villas R+1 réparties en trois zones A, B et C de 36 villas chacune">
                 <div class="zone"><span class="mono">Zone A</span><b>36 villas R+1</b></div>
@@ -1080,11 +1111,12 @@
               </div>
 
               <ol class="seq">
-                <li><span class="s-no mono">01 — Contexte</span><h4>108 villas, 3 zones</h4><p>Programme résidentiel R+1 au Domaine Noria pour CGI, suivi OPC par EMI Ingénierie, avancement relevé zone par zone.</p></li>
-                <li><span class="s-no mono">02 — Diagnostic</span><h4>SPI 0,83 · CPI 0,96</h4><p>La valeur acquise accuse un retard d'avancement (SPI &lt; 1) et un coût légèrement supérieur à la valeur produite (CPI &lt; 1).</p></li>
-                <li><span class="s-no mono">03 — Écart</span><h4>21 jours de retard</h4><p>Le retard est mesuré et objectivé sur le planning de référence, zone par zone, avant toute décision.</p></li>
-                <li><span class="s-no mono">04 — Décision</span><h4>+25 ressources</h4><p>Plan de rattrapage engagé par un renfort de 25 ressources affecté aux zones en écart.</p></li>
-                <li><span class="s-no mono">05 — Résultat</span><h4>Rattrapage suivi</h4><p>Le plan est déployé et l'avancement continue d'être mesuré aux mêmes indicateurs à chaque relevé, jusqu'à résorption constatée de l'écart.</p></li>
+                <li><span class="s-no mono">01 — Contexte</span><h4>108 villas, 3 zones</h4><p>Programme résidentiel R+1 au Domaine Noria pour CGI, suivi OPC par EMI Ingénierie : zones A, B et C de 36 villas chacune, avancement relevé zone par zone.</p></li>
+                <li><span class="s-no mono">02 — Planning</span><h4>Planning de référence</h4><p>Planning d'exécution et chemin critique suivis à chaque période : l'avancement réel est comparé au planning de référence, zone par zone, avant toute interprétation.</p></li>
+                <li><span class="s-no mono">03 — Écarts</span><h4>SPI 0,83 · CPI 0,96 — 21 jours</h4><p>Au relevé de mai 2026, la valeur acquise accuse un retard d'avancement (SPI 0,83) et un coût légèrement supérieur à la valeur produite (CPI 0,96) ; le retard mesuré sur le planning est de 21 jours.</p></li>
+                <li><span class="s-no mono">04 — Causes</span><h4>Analyse des causes</h4><p>Chaque écart est remonté à sa cause dans les rapports d'avancement — zone, lot et enchaînement concernés — avant toute décision de correction.</p></li>
+                <li><span class="s-no mono">05 — Plan d'action</span><h4>Rattrapage : +25 ressources</h4><p>Plan de rattrapage engagé : renfort de 25 ressources affecté aux zones en écart, avec jalons de contrôle du rattrapage.</p></li>
+                <li><span class="s-no mono">06 — Suivi</span><h4>Écart suivi, pas déclaré résorbé</h4><p>L'avancement continue d'être mesuré aux mêmes indicateurs à chaque relevé ; le plan est suivi jusqu'à résorption constatée de l'écart — non affirmée à ce stade.</p></li>
               </ol>
 
               <div class="case-grid">
@@ -1118,7 +1150,7 @@
                       <text x="452" y="306" text-anchor="middle" fill="#8b909c">Relevé</text>
                     </g>
                   </svg>
-                  <figcaption>Courbe d'avancement schématique, tracée à partir des indicateurs relevés : à la date de relevé, l'écart entre prévu et réel correspond au SPI de 0,83 ; le CPI relevé sur la même période est de 0,96.</figcaption>
+                  <figcaption>Courbe d'avancement schématique, tracée à partir des indicateurs du relevé de mai 2026 : à cette date, l'écart entre prévu et réel correspond au SPI de 0,83 ; le CPI relevé sur la même période est de 0,96.</figcaption>
                 </figure>
                 <div class="contrib">
                   <h4>Ma contribution</h4>
@@ -1128,18 +1160,18 @@
                     <li>Analyse des écarts planning / coûts et objectivation du retard de 21 jours</li>
                     <li>Construction du plan de rattrapage : renfort de 25 ressources sur les zones en écart</li>
                   </ul>
-                  <p class="contrib-note">Les rapports d'avancement du projet documentent ces indicateurs. Le retard n'est pas présenté comme résorbé : le plan de rattrapage est engagé et son effet reste suivi aux relevés suivants.</p>
+                  <p class="contrib-note">Les rapports d'avancement du projet documentent ces indicateurs (relevé de mai 2026 : SPI 0,83 / CPI 0,96). Le retard n'est pas présenté comme résorbé : le plan de rattrapage est engagé et son effet reste suivi aux relevés suivants.</p>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="fiche rv">
-            <div class="fiche-head mono"><span>Fiche F-02 — Industriel</span><span class="statut">Mission réalisée</span></div>
+          <article class="fiche rv" id="cas-moex">
+            <div class="fiche-head mono"><span>Étude de cas EC-02 — MOEX · Industriel</span><span class="statut">Mission réalisée</span></div>
             <div class="fiche-body">
-              <h3>Projet OCP — Bureau d'études &amp; contrôle qualité</h3>
+              <h3>Projet OCP — MOEX &amp; contrôle qualité</h3>
               <div class="fiche-client">EST Building</div>
-              <p>Responsabilité du bureau d'études et du contrôle qualité : vérification des études d'exécution, conformité des ouvrages réalisés et suivi documentaire qualité du projet.</p>
+              <p>Mission de maîtrise d'œuvre d'exécution : responsabilité du bureau d'études et du contrôle qualité — vérification et visas des études d'exécution, contrôle de conformité des ouvrages réalisés et suivi documentaire qualité, jusqu'à la réception.</p>
             </div>
             <dl class="fiche-grid">
               <div class="fiche-cell"><dt class="mono">Rôle</dt><dd>Responsable BE &amp; Contrôle Qualité</dd></div>
@@ -1149,12 +1181,12 @@
             </dl>
           </article>
 
-          <article class="fiche rv">
-            <div class="fiche-head mono"><span>Fiche F-03 — Bureau d'études fondé</span><span class="statut">2017 — 2021</span></div>
+          <article class="fiche rv" id="cas-amo">
+            <div class="fiche-head mono"><span>Étude de cas EC-03 — AMO · Bureau d'études fondé</span><span class="statut">2017 — 2021</span></div>
             <div class="fiche-body">
-              <h3>MY INGR s.a.r.l — Fondateur</h3>
+              <h3>MY INGR s.a.r.l — AMO &amp; direction d'études</h3>
               <div class="fiche-client">Bureau d'études techniques — structures &amp; AMO</div>
-              <p>Création et direction d'un bureau d'études : structures en béton armé et charpente métallique, plans d'exécution, notes de calcul et assistance technique à la maîtrise d'ouvrage. Dès 2019, l'offre de services intègre la technologie BIM Autodesk proposée aux clients.</p>
+              <p>Création et direction d'un bureau d'études dont le cœur de mission est l'assistance à maîtrise d'ouvrage : appui technique au maître d'ouvrage, études de structures en béton armé et charpente métallique, plans d'exécution et notes de calcul. Dès 2019, l'offre de services intègre la technologie BIM Autodesk proposée aux clients.</p>
             </div>
             <dl class="fiche-grid">
               <div class="fiche-cell"><dt class="mono">Rôle</dt><dd>Fondateur et directeur technique — études, relation clients, production</dd></div>
@@ -1539,13 +1571,20 @@
             <p>De la maquette de chaque lot à la diffusion contrôlée : la chaîne de coordination BIM mise en œuvre en six étapes, de Revit à l'environnement de données commun.</p>
           </div>
 
-          <div class="workflow rv" aria-label="Workflow de coordination BIM en six étapes">
+          <div class="workflow rv" id="cas-bim" aria-label="Workflow de coordination BIM en six étapes">
             <div class="wf"><span class="n mono">ÉTAPE 01</span><h4>Modèles Revit par lot</h4><p>Maquettes architecture, structure et fluides produites dans Revit, niveaux d'information adaptés à la phase du projet.</p></div>
             <div class="wf"><span class="n mono">ÉTAPE 02</span><h4>Fédération Navisworks</h4><p>Assemblage des maquettes des lots en un modèle fédéré unique, base de travail de la revue de coordination.</p></div>
             <div class="wf"><span class="n mono">ÉTAPE 03</span><h4>Clash detection</h4><p>Détection systématique des conflits — structure, réseaux, architecture — avant qu'ils n'atteignent le chantier.</p></div>
             <div class="wf"><span class="n mono">ÉTAPE 04</span><h4>Registre des clashs</h4><p>Chaque conflit est enregistré, classé, affecté à un responsable et suivi en revue de coordination jusqu'à clôture.</p></div>
             <div class="wf"><span class="n mono">ÉTAPE 05</span><h4>Contrôle Solibri</h4><p>Vérification par règles de la conformité et de la qualité des maquettes — classifications, informations, géométrie — avant diffusion.</p></div>
             <div class="wf"><span class="n mono">ÉTAPE 06</span><h4>Diffusion ISO 19650</h4><p>Livraison via l'environnement de données commun (CDE) : statuts des documents et circuits de validation selon la norme ISO 19650.</p></div>
+          </div>
+
+          <div class="minicas rv">
+            <span class="mc-tag mono">Mini-cas BIM — Démonstration méthodologique</span>
+            <h4>La chaîne de coordination appliquée au bloc sanitaire 3 × 3 m</h4>
+            <p>À titre de <strong>démonstration de méthode</strong>, la chaîne ci-dessus est appliquée au dossier du bloc sanitaire scolaire (fiche F-04) : les lots architecture, structure BA, VRD et électricité sont traités comme des modèles à fédérer, leurs interfaces — réservations, passages des réseaux EU / EV, fosse et regards — sont contrôlées avant le chiffrage, et chaque conflit relevé est consigné dans un registre suivi jusqu'à clôture.</p>
+            <p><strong>Distinction importante :</strong> ce mini-cas est une démonstration méthodologique réalisée sur un dossier d'études — pas une mission BIM client. L'expérience BIM documentée reste l'offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019 ; Navisworks, Solibri, Dynamo et le processus ISO 19650 sont présentés comme des compétences déclarées.</p>
           </div>
 
           <div class="matrix-wrap rv">
@@ -1559,7 +1598,7 @@
               <div class="mrow" role="row"><div class="mcell dom">OPC</div><div class="mcell">Ordonnancement, planning d'exécution et chemin critique, suivi par indicateurs SPI / CPI, plans de rattrapage chiffrés</div><div class="mcell">Chrifia : SPI 0,83 / CPI 0,96 relevés, retard de 21 jours objectivé, renfort de 25 ressources</div></div>
               <div class="mrow" role="row"><div class="mcell dom">AMO</div><div class="mcell">Assistance au maître d'ouvrage : appui technique, études et suivi documentaire des opérations</div><div class="mcell">MY INGR s.a.r.l (2017–2021) — assistance technique à la maîtrise d'ouvrage</div></div>
               <div class="mrow" role="row"><div class="mcell dom">MOEX</div><div class="mcell">Suivi d'exécution, visas des études d'exécution, contrôle de conformité et contrôle qualité des ouvrages</div><div class="mcell">EST Building : projet OCP de 7 M MAD, responsabilité BE &amp; contrôle qualité ; STE-ESIM (2018–2024)</div></div>
-              <div class="mrow" role="row"><div class="mcell dom">Coordination BIM</div><div class="mcell">Modélisation Revit, fédération Navisworks et clash detection, contrôle Solibri, processus ISO 19650 et CDE</div><div class="mcell">Offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">Coordination BIM</div><div class="mcell">Modélisation Revit, fédération Navisworks et clash detection, contrôle Solibri, processus ISO 19650 et CDE</div><div class="mcell">Offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019 ; mini-cas de démonstration méthodologique sur le bloc sanitaire (planche 04) — distinct d'une mission client</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Bureau d'études</div><div class="mcell">Études VRD et assainissement, structure béton armé, électricité bâtiment, coordination multi-lots en phase d'études</div><div class="mcell">Bloc sanitaire scolaire 3 × 3 m : avant-projet détaillé multi-lots — fosse septique 3 m³, structure BA au RPS 2000, schéma unifilaire, devis 10 lots à 153 908,30 MAD TTC</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Génie civil TCE</div><div class="mcell">Domaines d'expérience déclarés, tous corps d'état : pistes et voirie, ouvrages d'art (ponts, dalots, murs de soutènement), hydraulique et réseaux, terrassement et fondations, bâtiment gros œuvre et second œuvre</div><div class="mcell">Domaines déclarés — voir planche 05 ; preuves documentées reliées : Chrifia (bâtiment), MY INGR (structure), bloc sanitaire (VRD, fondations, électricité)</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Automatisation</div><div class="mcell">Python : calcul paramétré de quantités, contrôles de cohérence plans / avant-métré / devis, tests de régression ; Dynamo dans Revit</div><div class="mcell">Bloc sanitaire scolaire : 153 908,30 MAD TTC réconciliés entre plans, tableur et Python — écart final 0,00 MAD</div></div>
@@ -1578,7 +1617,7 @@
               <h3>Langues &amp; mobilité</h3>
               <ul class="lang-list">
                 <li><span>Arabe — maternel · Français — courant</span><span class="lvl">Anglais technique</span></li>
-                <li><span>Permis B &amp; A</span><span class="lvl">Disponibilité immédiate</span></li>
+                <li><span>Permis B &amp; A</span><span class="lvl">Disponibilité à confirmer</span></li>
                 <li><span>Base Safi / Marrakech</span><span class="lvl">Maroc</span></li>
               </ul>
             </div>
@@ -1597,52 +1636,52 @@
       <section class="planche-noir" id="domaines">
         <div class="wrap">
           <div class="sec-head rv"><span class="no mono">PLANCHE / 05</span><h2>Domaines — Génie Civil TCE</h2></div>
-          <p class="sec-sub rv">Génie civil, <strong>tous corps d'état</strong> : les huit domaines ci-dessous sont présentés comme des <strong>domaines d'expérience déclarés</strong> — pistes, ouvrages d'art, VRD, structure, bâtiment, lots techniques, hydraulique, terrassement. Quand une preuve documentée existe dans ce portfolio, elle est reliée au domaine ; sinon, le domaine est indiqué comme déclaré, sans projet, date ni montant ajoutés.</p>
+          <p class="sec-sub rv">Génie civil, <strong>tous corps d'état</strong> : chaque domaine est classé selon son niveau de preuve dans ce portfolio — <strong>Démontré</strong> (fiche documentée), <strong>À documenter</strong> (repère partiel relié à une fiche, référence complète restant à documenter) ou <strong>Déclaré</strong> (expérience déclarée, sans projet cité). Aucun projet, date ni montant n'est ajouté aux domaines non démontrés.</p>
 
           <div class="tools rv">
             <div class="tool">
-              <div class="t-head"><h3>Pistes &amp; voirie</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <div class="t-head"><h3>Pistes &amp; voirie</h3><span class="t-cat mono">À documenter</span></div>
               <p>Tracés et plateformes de pistes, voiries et accès, couches de forme et de chaussée, bordures, trottoirs et rampes d'accès — préparation, nivellement et finitions de surface.</p>
               <span class="domaine-proof"><b>Repère portfolio —</b> trottoir périphérique et rampe d'accès étudiés sur le bloc sanitaire scolaire (fiche F-04).</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Ouvrages d'art</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <div class="t-head"><h3>Ouvrages d'art</h3><span class="t-cat mono">Déclaré</span></div>
               <p>Ponts, dalots, buses et murs de soutènement : implantation, fondations, ferraillage, coffrage, bétonnage et contrôle des ouvrages de franchissement et de soutènement.</p>
               <span class="domaine-proof"><b>Repère portfolio —</b> appui en structure béton armé : fondations, longrines et ossature BA du bureau d'études MY INGR et de la fiche F-04.</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>VRD &amp; assainissement</h3><span class="t-cat mono">Preuve F-04</span></div>
+              <div class="t-head"><h3>VRD &amp; assainissement</h3><span class="t-cat mono">Démontré — Fiche F-04</span></div>
               <p>Voirie et réseaux divers : assainissement EU / EV, fosses et ouvrages d'infiltration, réseaux enterrés, regards, raccordements et remise en état des abords.</p>
               <span class="domaine-proof"><b>Preuve associée —</b> bloc sanitaire scolaire : fosse septique 3 m³ à deux compartiments, puits d'infiltration et réseaux EU / EV (fiche F-04).</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Structure BA &amp; charpente métallique</h3><span class="t-cat mono">Preuve MY INGR</span></div>
+              <div class="t-head"><h3>Structure BA &amp; charpente métallique</h3><span class="t-cat mono">Démontré — MY INGR</span></div>
               <p>Structures en béton armé et charpente métallique : notes de calcul, plans d'exécution et de coffrage / ferraillage, dimensionnement parasismique et suivi de conformité.</p>
               <span class="domaine-proof"><b>Preuve associée —</b> MY INGR s.a.r.l (2017–2021) : structures BA et charpente métallique ; bloc sanitaire dimensionné avec référence au RPS 2000.</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Bâtiment — gros œuvre &amp; second œuvre</h3><span class="t-cat mono">Preuves Chrifia · OCP</span></div>
+              <div class="t-head"><h3>Bâtiment — gros œuvre &amp; second œuvre</h3><span class="t-cat mono">Démontré — Chrifia · OCP</span></div>
               <p>Gros œuvre (fondations, élévations, dalles, acrotères) et second œuvre (menuiseries, revêtements, finitions) : coordination TCE, contrôle qualité et réception des ouvrages.</p>
               <span class="domaine-proof"><b>Preuves associées —</b> Chrifia, 108 villas R+1 suivies en OPC (EC-01) ; projet OCP suivi en BE &amp; contrôle qualité (F-02) ; menuiseries MN-01 du bloc sanitaire (F-04).</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Électricité &amp; lots techniques</h3><span class="t-cat mono">Preuve F-04</span></div>
+              <div class="t-head"><h3>Électricité &amp; lots techniques</h3><span class="t-cat mono">Démontré — Fiche F-04</span></div>
               <p>Électricité bâtiment et lots techniques : schémas unifilaires, protections, éclairage, ventilation et équipements — coordination avec la structure et les réseaux avant exécution.</p>
               <span class="domaine-proof"><b>Preuve associée —</b> bloc sanitaire scolaire : éclairage LED IP65, protection différentielle 30 mA, schéma unifilaire et ventilation naturelle des cabines (F-04).</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Hydraulique &amp; réseaux</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <div class="t-head"><h3>Hydraulique &amp; réseaux</h3><span class="t-cat mono">À documenter</span></div>
               <p>Réseaux d'eau et d'assainissement, drainage, ouvrages hydrauliques et réseaux humides : pose, pentes, raccordements, essais et contrôle des écoulements.</p>
               <span class="domaine-proof"><b>Repère portfolio —</b> réseaux EU / EV, fosse et infiltration étudiés en VRD sur le bloc sanitaire scolaire (fiche F-04).</span>
             </div>
             <div class="tool">
-              <div class="t-head"><h3>Terrassement &amp; fondations</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <div class="t-head"><h3>Terrassement &amp; fondations</h3><span class="t-cat mono">À documenter</span></div>
               <p>Terrassements généraux et en fouilles, plateformes, remblais, fondations superficielles — semelles et longrines — et préparation des assises d'ouvrages et de voiries.</p>
               <span class="domaine-proof"><b>Repère portfolio —</b> fouilles, semelles et longrines calculés dans l'avant-métré du bloc sanitaire scolaire (fiche F-04).</span>
             </div>
           </div>
 
-          <p class="domaines-note rv"><strong>Lecture honnête de cette planche :</strong> « Preuve associée » renvoie à une fiche documentée de ce portfolio (Chrifia, OCP, MY INGR, bloc sanitaire). « Domaine déclaré » signifie que le domaine fait partie de l'expérience déclarée en génie civil tous corps d'état, sans qu'un projet précis ne soit cité ici.</p>
+          <p class="domaines-note rv"><strong>Lecture honnête de cette planche :</strong> « Démontré » renvoie à une fiche documentée de ce portfolio (Chrifia, OCP, MY INGR, bloc sanitaire). « À documenter » signale un repère réel mais partiel — la référence complète reste à documenter avant d'être citée. « Déclaré » signifie que le domaine fait partie de l'expérience déclarée en génie civil tous corps d'état, sans qu'un projet précis ne soit cité ici.</p>
 
           <div class="cartouche mono rv" aria-hidden="true">
             <div>Planche<b>05 — Domaines génie civil TCE</b></div>
@@ -1686,6 +1725,22 @@
             <a class="btn btn-ligne" href="mailto:d.yassine.chliyeh@gmail.com?subject=Mission%20OPC%20-%20Demande%20d%27information&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20souhaite%20vous%20proposer%20une%20mission%20OPC.%0A">Mission OPC</a>
             <a class="btn btn-ligne" href="mailto:d.yassine.chliyeh@gmail.com?subject=Mission%20BIM%20-%20Demande%20d%27information&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20souhaite%20vous%20proposer%20une%20mission%20de%20coordination%20BIM.%0A">Mission BIM</a>
             <a class="btn btn-wa" href="https://wa.me/212661757248?text=Bonjour%20Yassine%2C%20je%20vous%20contacte%20au%20sujet%20d%27une%20mission%20OPC%20%2F%20BIM." target="_blank" rel="noopener">WhatsApp pro</a>
+          </div>
+          <div class="rv">
+            <h3 class="rp-title mono">Parcours recruteur — la preuve selon le poste visé</h3>
+            <div class="rpath">
+              <a href="#cas-chrifia"><span class="rp-role mono">Poste OPC</span><h4>Pilotage &amp; délais</h4><p>Étude de cas Chrifia en six temps : planning, écarts SPI 0,83 / CPI 0,96 (relevé de mai 2026), causes, plan de rattrapage suivi.</p><span class="rp-go">Voir la preuve →</span></a>
+              <a href="#cas-amo"><span class="rp-role mono">Poste AMO</span><h4>Assistance maîtrise d'ouvrage</h4><p>MY INGR (2017–2021) : bureau fondé et dirigé, assistance technique aux maîtres d'ouvrage, études et appui aux décisions.</p><span class="rp-go">Voir la preuve →</span></a>
+              <a href="#cas-moex"><span class="rp-role mono">Poste MOEX</span><h4>Suivi d'exécution</h4><p>Projet OCP chez EST Building : visas des études d'exécution et contrôle qualité des ouvrages — 7 M MAD.</p><span class="rp-go">Voir la preuve →</span></a>
+              <a href="#cas-bim"><span class="rp-role mono">Poste BIM</span><h4>Coordination BIM</h4><p>Workflow en 6 étapes et mini-cas méthodologique, distingués de l'expérience documentée (offre BIM MY INGR, dès 2019).</p><span class="rp-go">Voir la preuve →</span></a>
+            </div>
+            <h3 class="rp-title mono">CV ciblés — mêmes faits, trois mises en avant</h3>
+            <div class="cv-variants">
+              <a class="btn btn-encre" href="data:application/octet-stream;base64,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IG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Gb250IDw8L0YxIDcgMCBSCi9GMiA4IDAgUj4+Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZvbnQgPDwvRjIgOCAwIFIKL0YzIDkgMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iagoxMiAwIG9iago8PAovQ3JlYXRpb25EYXRlIChEOjIwMjYxMjExMTQ1NDMwWikKPj4KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDEwOCAwMDAwMCBuIAowMDAwMDAwMjExIDAwMDAwIG4gCjAwMDAwMDAyOTIgMDAwMDAgbiAKMDAwMDAwMjgwNSAwMDAwMCBuIAowMDAwMDAyODg2IDAwMDAwIG4gCjAwMDAwMDM0OTUgMDAwMDAgbiAKMDAwMDAwMzU5NyAwMDAwMCBuIAowMDAwMDAzNjk0IDAwMDAwIG4gCjAwMDAwMDM3OTkgMDAwMDAgbiAKMDAwMDAwMzg5NyAwMDAwMCBuIAowMDAwMDAzOTk1IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTMKL1Jvb3QgMiAwIFIKL0luZm8gMTIgMCBSCi9JRCBbPEM5RjEzQTRDODQwRjBDODExMzZBMjU5MkJBRUFEQTlBPjxDOUYxM0E0Qzg0MEYwQzgxMTM2QTI1OTJCQUVBREE5QT5dCj4+CnN0YXJ0eHJlZgo0MDUxCiUlRU9GCg==" download="CV-Yassine-Chliyeh-OPC.pdf">CV — Angle OPC ↓</a>
+              <a class="btn btn-ligne" href="data:application/octet-stream;base64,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IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKOSAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0ZvbnQgPDwvRjEgNyAwIFIKL0YyIDggMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iagoxMSAwIG9iago8PAovRm9udCA8PC9GMiA4IDAgUgovRjMgOSAwIFI+PgovUHJvY1NldCBbL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSV0KPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMTExNDU0MzBaKQo+PgplbmRvYmoKeHJlZgowIDEzCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTA4IDAwMDAwIG4gCjAwMDAwMDAyMTEgMDAwMDAgbiAKMDAwMDAwMDI5MiAwMDAwMCBuIAowMDAwMDAyNzM5IDAwMDAwIG4gCjAwMDAwMDI4MjAgMDAwMDAgbiAKMDAwMDAwMzQ5NyAwMDAwMCBuIAowMDAwMDAzNTk5IDAwMDAwIG4gCjAwMDAwMDM2OTYgMDAwMDAgbiAKMDAwMDAwMzgwMSAwMDAwMCBuIAowMDAwMDAzODk5IDAwMDAwIG4gCjAwMDAwMDM5OTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxMwovUm9vdCAyIDAgUgovSW5mbyAxMiAwIFIKL0lEIFs8OUExNEU2MDQ4QTAyRTk4OERGQkNBQjY2MjBFMTJCQTY+PDlBMTRFNjA0OEEwMkU5ODhERkJDQUI2NjIwRTEyQkE2Pl0KPj4Kc3RhcnR4cmVmCjQwNTMKJSVFT0YK" download="CV-Yassine-Chliyeh-AMO-MOEX.pdf">CV — Angle AMO · MOEX ↓</a>
+              <a class="btn btn-ligne" href="data:application/octet-stream;base64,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nJbaHNVonNC/wuQF4pO3ZKRWUWGOiizTr3WwC7ayLH9pwXDZaFs2SjYommqvaFNntJViR40Px8SQ+2y7HQ5bwQ3mOy1Lyfud3nLVu/DpQD6T+g92WVqcCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKOCAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Gb250IDw8L0YxIDcgMCBSCi9GMiA4IDAgUj4+Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZvbnQgPDwvRjEgNyAwIFIKL0YyIDggMCBSCi9GMyA5IDAgUj4+Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxMTE0NTQzMFopCj4+CmVuZG9iagp4cmVmCjAgMTMKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAxMDggMDAwMDAgbiAKMDAwMDAwMDIxMSAwMDAwMCBuIAowMDAwMDAwMjkyIDAwMDAwIG4gCjAwMDAwMDI4NzEgMDAwMDAgbiAKMDAwMDAwMjk1MiAwMDAwMCBuIAowMDAwMDAzNzA1IDAwMDAwIG4gCjAwMDAwMDM4MDcgMDAwMDAgbiAKMDAwMDAwMzkwNCAwMDAwMCBuIAowMDAwMDA0MDA5IDAwMDAwIG4gCjAwMDAwMDQxMDcgMDAwMDAgbiAKMDAwMDAwNDIxNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDEzCi9Sb290IDIgMCBSCi9JbmZvIDEyIDAgUgovSUQgWzxEOUVGRjc5NjZGMTg5QzUwNkE1QzhEMjI3QzU5NkJDRj48RDlFRkY3OTY2RjE4OUM1MDZBNUM4RDIyN0M1OTZCQ0Y+XQo+PgpzdGFydHhyZWYKNDI3MQolJUVPRgo=" download="CV-Yassine-Chliyeh-BIM.pdf">CV — Angle BIM ↓</a>
+            </div>
+            <p class="cv-note">Trois variantes construites sur <strong>les mêmes faits documentés</strong> — seule la mise en avant change selon le poste visé. <strong>Disponibilité : à confirmer ensemble</strong> — aucune date de démarrage n'est annoncée ici.</p>
           </div>
           <form class="cform rv" id="contactForm" novalidate>
             <div class="cform-head">
@@ -1985,7 +2040,7 @@
           { ref: "G-01 — Chrifia · Étude de cas EC-01", title: "Découpage en zones A · B · C",
             desc: "Schéma anonymisé du programme suivi en OPC : 108 villas R+1 réparties en trois zones A, B et C de 36 villas chacune, avec relevés d'avancement zone par zone et indicateurs SPI / CPI à chaque période." },
           { ref: "G-02 — Chrifia · Étude de cas EC-01", title: "Courbe d'avancement — SPI 0,83 / CPI 0,96",
-            desc: "Courbe schématique tracée à partir des indicateurs relevés : à la date de relevé, l'écart entre avancement prévu et réel correspond au SPI de 0,83 ; le CPI relevé sur la même période est de 0,96 — la base du plan de rattrapage par renfort de 25 ressources." },
+            desc: "Courbe schématique tracée à partir des indicateurs du relevé de mai 2026 : à cette date, l'écart entre avancement prévu et réel correspond au SPI de 0,83 ; le CPI relevé sur la même période est de 0,96 — la base du plan de rattrapage par renfort de 25 ressources, dont l'effet reste suivi aux relevés suivants." },
           { ref: "G-03 — Coordination BIM", title: "Workflow BIM — de Revit au CDE",
             desc: "Chaîne de coordination en six étapes : modèles Revit par lot, fédération Navisworks, clash detection avant exécution, registre des clashs suivi en revue, contrôle qualité Solibri par règles, puis diffusion via l'environnement de données commun selon l'ISO 19650." },
           { ref: "G-04 — Bloc sanitaire scolaire · Fiche F-04", title: "Synoptique des lots — bloc 3 × 3 m",
