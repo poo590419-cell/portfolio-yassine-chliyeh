@@ -517,6 +517,12 @@
         .mcell.dom + .mcell { border-top: none; padding-top: 2px; }
       }
 
+      /* ---------- domaines d'intervention génie civil ---------- */
+      .domaine-proof { display: block; margin-top: 12px; padding-top: 11px; border-top: 1px dashed rgba(255,255,255,0.18); font-size: 12.5px; line-height: 1.55; color: var(--blanc-3); }
+      .domaine-proof b { color: #7ea6e8; font-weight: 600; }
+      .domaines-note { margin-top: 22px; font-size: 13.5px; color: var(--blanc-3); font-weight: 300; line-height: 1.6; max-width: 72ch; }
+      .domaines-note strong { color: #fff; font-weight: 600; }
+
       /* ---------- livrables anonymisés ---------- */
       .livrables { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ligne); border: 1px solid var(--encre); }
       .livrable { background: var(--papier); padding: 24px 24px 26px; transition: background 0.35s; }
@@ -578,6 +584,7 @@
           <a href="#projets">Fiches projets</a>
           <a href="#experience">Expérience</a>
           <a href="#competences">Compétences</a>
+          <a href="#domaines">Domaines</a>
           <a href="#livrables">Livrables</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -947,6 +954,7 @@
               <div class="mrow" role="row"><div class="mcell dom">MOEX</div><div class="mcell">Suivi d'exécution, visas des études d'exécution, contrôle de conformité et contrôle qualité des ouvrages</div><div class="mcell">EST Building : projet OCP de 7 M MAD, responsabilité BE &amp; contrôle qualité ; STE-ESIM (2018–2024)</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Coordination BIM</div><div class="mcell">Modélisation Revit, fédération Navisworks et clash detection, contrôle Solibri, processus ISO 19650 et CDE</div><div class="mcell">Offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Bureau d'études</div><div class="mcell">Études VRD et assainissement, structure béton armé, électricité bâtiment, coordination multi-lots en phase d'études</div><div class="mcell">Bloc sanitaire scolaire 3 × 3 m : avant-projet détaillé multi-lots — fosse septique 3 m³, structure BA au RPS 2000, schéma unifilaire, devis 10 lots à 153 908,30 MAD TTC</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">Génie civil TCE</div><div class="mcell">Domaines d'expérience déclarés, tous corps d'état : pistes et voirie, ouvrages d'art (ponts, dalots, murs de soutènement), hydraulique et réseaux, terrassement et fondations, bâtiment gros œuvre et second œuvre</div><div class="mcell">Domaines déclarés — voir planche 05 ; preuves documentées reliées : Chrifia (bâtiment), MY INGR (structure), bloc sanitaire (VRD, fondations, électricité)</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Automatisation</div><div class="mcell">Python : calcul paramétré de quantités, contrôles de cohérence plans / avant-métré / devis, tests de régression ; Dynamo dans Revit</div><div class="mcell">Bloc sanitaire scolaire : 153 908,30 MAD TTC réconciliés entre plans, tableur et Python — écart final 0,00 MAD</div></div>
               <div class="mrow" role="row"><div class="mcell dom">Management</div><div class="mcell">Direction d'un bureau d'études, coordination des intervenants, animation des réunions de chantier et reporting d'avancement</div><div class="mcell">Fondateur de MY INGR ; coordination OPC des intervenants sur Chrifia chez EMI Ingénierie</div></div>
             </div>
@@ -956,7 +964,7 @@
             <div class="rv">
               <h3>Études &amp; calcul — également pratiqués</h3>
               <div class="tags">
-                <span>Robot</span><span>ETABS</span><span>SAP2000</span><span>CYPE</span><span>Coordination TCE</span><span>Contrôle qualité</span>
+                <span>Robot</span><span>ETABS</span><span>SAP2000</span><span>CYPE</span><span>Coordination TCE</span><span>Contrôle qualité</span><span>Pistes &amp; voirie</span><span>Ouvrages d'art</span><span>VRD</span><span>Terrassement</span>
               </div>
             </div>
             <div class="rv rv-d1">
@@ -978,10 +986,70 @@
         </div>
       </section>
 
-      <!-- ============ PLANCHE 05 — LIVRABLES ANONYMISÉS — PAPIER ============ -->
+      <!-- ============ PLANCHE 05 — DOMAINES D'INTERVENTION — NOIR ============ -->
+      <section class="planche-noir" id="domaines">
+        <div class="wrap">
+          <div class="sec-head rv"><span class="no mono">PLANCHE / 05</span><h2>Domaines d'intervention</h2></div>
+          <p class="sec-sub rv">Génie civil, <strong>tous corps d'état</strong> : les huit domaines ci-dessous sont présentés comme des <strong>domaines d'expérience déclarés</strong> — pistes, ouvrages d'art, VRD, structure, bâtiment, lots techniques, hydraulique, terrassement. Quand une preuve documentée existe dans ce portfolio, elle est reliée au domaine ; sinon, le domaine est indiqué comme déclaré, sans projet, date ni montant ajoutés.</p>
+
+          <div class="tools rv">
+            <div class="tool">
+              <div class="t-head"><h3>Pistes &amp; voirie</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <p>Tracés et plateformes de pistes, voiries et accès, couches de forme et de chaussée, bordures, trottoirs et rampes d'accès — préparation, nivellement et finitions de surface.</p>
+              <span class="domaine-proof"><b>Repère portfolio —</b> trottoir périphérique et rampe d'accès étudiés sur le bloc sanitaire scolaire (fiche F-04).</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Ouvrages d'art</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <p>Ponts, dalots, buses et murs de soutènement : implantation, fondations, ferraillage, coffrage, bétonnage et contrôle des ouvrages de franchissement et de soutènement.</p>
+              <span class="domaine-proof"><b>Repère portfolio —</b> appui en structure béton armé : fondations, longrines et ossature BA du bureau d'études MY INGR et de la fiche F-04.</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>VRD &amp; assainissement</h3><span class="t-cat mono">Preuve F-04</span></div>
+              <p>Voirie et réseaux divers : assainissement EU / EV, fosses et ouvrages d'infiltration, réseaux enterrés, regards, raccordements et remise en état des abords.</p>
+              <span class="domaine-proof"><b>Preuve associée —</b> bloc sanitaire scolaire : fosse septique 3 m³ à deux compartiments, puits d'infiltration et réseaux EU / EV (fiche F-04).</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Structure BA &amp; charpente métallique</h3><span class="t-cat mono">Preuve MY INGR</span></div>
+              <p>Structures en béton armé et charpente métallique : notes de calcul, plans d'exécution et de coffrage / ferraillage, dimensionnement parasismique et suivi de conformité.</p>
+              <span class="domaine-proof"><b>Preuve associée —</b> MY INGR s.a.r.l (2017–2021) : structures BA et charpente métallique ; bloc sanitaire dimensionné avec référence au RPS 2000.</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Bâtiment — gros œuvre &amp; second œuvre</h3><span class="t-cat mono">Preuves Chrifia · OCP</span></div>
+              <p>Gros œuvre (fondations, élévations, dalles, acrotères) et second œuvre (menuiseries, revêtements, finitions) : coordination TCE, contrôle qualité et réception des ouvrages.</p>
+              <span class="domaine-proof"><b>Preuves associées —</b> Chrifia, 108 villas R+1 suivies en OPC (EC-01) ; projet OCP suivi en BE &amp; contrôle qualité (F-02) ; menuiseries MN-01 du bloc sanitaire (F-04).</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Électricité &amp; lots techniques</h3><span class="t-cat mono">Preuve F-04</span></div>
+              <p>Électricité bâtiment et lots techniques : schémas unifilaires, protections, éclairage, ventilation et équipements — coordination avec la structure et les réseaux avant exécution.</p>
+              <span class="domaine-proof"><b>Preuve associée —</b> bloc sanitaire scolaire : éclairage LED IP65, protection différentielle 30 mA, schéma unifilaire et ventilation naturelle des cabines (F-04).</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Hydraulique &amp; réseaux</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <p>Réseaux d'eau et d'assainissement, drainage, ouvrages hydrauliques et réseaux humides : pose, pentes, raccordements, essais et contrôle des écoulements.</p>
+              <span class="domaine-proof"><b>Repère portfolio —</b> réseaux EU / EV, fosse et infiltration étudiés en VRD sur le bloc sanitaire scolaire (fiche F-04).</span>
+            </div>
+            <div class="tool">
+              <div class="t-head"><h3>Terrassement &amp; fondations</h3><span class="t-cat mono">Domaine déclaré</span></div>
+              <p>Terrassements généraux et en fouilles, plateformes, remblais, fondations superficielles — semelles et longrines — et préparation des assises d'ouvrages et de voiries.</p>
+              <span class="domaine-proof"><b>Repère portfolio —</b> fouilles, semelles et longrines calculés dans l'avant-métré du bloc sanitaire scolaire (fiche F-04).</span>
+            </div>
+          </div>
+
+          <p class="domaines-note rv"><strong>Lecture honnête de cette planche :</strong> « Preuve associée » renvoie à une fiche documentée de ce portfolio (Chrifia, OCP, MY INGR, bloc sanitaire). « Domaine déclaré » signifie que le domaine fait partie de l'expérience déclarée en génie civil tous corps d'état, sans qu'un projet précis ne soit cité ici.</p>
+
+          <div class="cartouche mono rv" aria-hidden="true">
+            <div>Planche<b>05 — Domaines génie civil TCE</b></div>
+            <div>Périmètre<b>8 domaines déclarés</b></div>
+            <div>Indice<b>C</b></div>
+            <div>Contrôle<b>Relu — preuves reliées, rien d'inventé</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PLANCHE 06 — LIVRABLES ANONYMISÉS — PAPIER ============ -->
       <section class="planche" id="livrables">
         <div class="wrap">
-          <div class="sec-head rv"><span class="no mono">PLANCHE / 05</span><h2>Livrables professionnels</h2></div>
+          <div class="sec-head rv"><span class="no mono">PLANCHE / 06</span><h2>Livrables professionnels</h2></div>
           <p class="sec-sub rv">Les documents produits en mission, présentés ici <strong>anonymisés</strong> : intitulés et contenus types, sans aucune donnée client.</p>
           <div class="livrables rv">
             <div class="livrable"><span class="ref mono">LV-01 — Pilotage OPC</span><h3>Rapport d'avancement OPC</h3><p>Avancement par zones, indicateurs SPI / CPI, écarts commentés et actions correctives proposées au maître d'ouvrage.</p></div>
@@ -992,7 +1060,7 @@
             <div class="livrable"><span class="ref mono">LV-06 — Qualité</span><h3>Fiche de contrôle qualité</h3><p>Points de contrôle des ouvrages, vérification de conformité et suivi de la levée des réserves.</p></div>
           </div>
           <div class="cartouche mono rv" aria-hidden="true">
-            <div>Planche<b>05 — Livrables LV-01 → LV-06</b></div>
+            <div>Planche<b>06 — Livrables LV-01 → LV-06</b></div>
             <div>Échelle<b>Documents types</b></div>
             <div>Indice<b>C</b></div>
             <div>Contrôle<b>Anonymisés — sans données clients</b></div>
@@ -1003,7 +1071,7 @@
       <!-- ============ CONTACT — PAPIER ============ -->
       <div class="contact" id="contact">
         <div class="wrap">
-          <div class="ed mono rv">Planche 06 — Contact · Édition 2027</div>
+          <div class="ed mono rv">Planche 07 — Contact · Édition 2027</div>
           <h2 class="rv">Travaillons<br /><span class="thin">ensemble.</span></h2>
           <p class="rv">Pour une mission OPC, AMO, MOEX ou de coordination BIM — en marché public ou privé — je suis joignable directement par email, par téléphone ou via LinkedIn.</p>
           <div class="convert rv">
