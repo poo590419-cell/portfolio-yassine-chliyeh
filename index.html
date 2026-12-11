@@ -377,21 +377,13 @@
         .tool + .tool { border-top: 1px solid var(--noir-line); }
         .tool { padding: 24px 20px 26px; }
       }
-      .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px; border: 1px solid var(--noir-line); }
-      .wf { padding: 22px 22px 24px; }
-      .wf + .wf { border-left: 1px solid var(--noir-line); }
+      .workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 28px; border: 1px solid var(--noir-line); background: var(--noir-line); }
+      .wf { padding: 22px 22px 24px; background: var(--noir); }
       .wf .n { font-size: 12px; color: #7ea6e8; letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
       .wf h4 { font-size: 15.5px; font-weight: 700; color: #fff; margin: 0 0 6px; }
       .wf p { font-size: 13.5px; color: var(--blanc-2); font-weight: 300; line-height: 1.55; }
-      @media (max-width: 860px) {
-        .workflow { grid-template-columns: 1fr 1fr; }
-        .wf:nth-child(3) { border-left: none; }
-        .wf:nth-child(n+3) { border-top: 1px solid var(--noir-line); }
-      }
-      @media (max-width: 520px) {
-        .workflow { grid-template-columns: 1fr; }
-        .wf + .wf { border-left: none; border-top: 1px solid var(--noir-line); }
-      }
+      @media (max-width: 860px) { .workflow { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .workflow { grid-template-columns: 1fr; } }
       .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; }
       @media (max-width: 860px) { .duo { grid-template-columns: 1fr; gap: 36px; } }
       .duo h3 { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blanc-3); margin-bottom: 16px; font-weight: 600; }
@@ -432,6 +424,87 @@
         display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
         padding: 34px 0 8px; font-size: 12.5px; color: var(--encre-3);
       }
+
+      /* ---------- hero : preuves & signature ---------- */
+      .hero-line { margin-bottom: 26px; }
+      .hero-proofs { display: flex; flex-wrap: wrap; border: 1px solid var(--noir-line); margin-bottom: 22px; animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.86s both; }
+      .hero-proofs div { flex: 1 1 150px; padding: 12px 16px 13px; }
+      .hero-proofs div + div { border-left: 1px solid var(--noir-line); }
+      .hero-proofs b { display: block; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+      .hero-proofs span { font-size: 12px; color: var(--blanc-3); letter-spacing: 0.03em; }
+      .hero-sign { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7ea6e8; margin-bottom: 30px; animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both; }
+      @media (max-width: 640px) {
+        .hero-proofs div { flex: 1 1 100%; }
+        .hero-proofs div + div { border-left: none; border-top: 1px solid var(--noir-line); }
+      }
+
+      /* ---------- étude de cas Chrifia ---------- */
+      .zones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--noir-line); border: 1px solid var(--noir-line); margin-bottom: 26px; }
+      .zone { background: #0b0d12; padding: 15px 18px 17px; }
+      .zone span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7ea6e8; margin-bottom: 5px; }
+      .zone b { color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+      .zone.total { background: rgba(47, 90, 168, 0.2); }
+      @media (max-width: 700px) { .zones { grid-template-columns: 1fr 1fr; } }
+      .seq { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--noir-line); border: 1px solid var(--noir-line); list-style: none; margin: 0 0 26px; padding: 0; }
+      .seq li { background: #0b0d12; padding: 20px 18px 22px; }
+      .seq .s-no { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #7ea6e8; display: block; margin-bottom: 10px; }
+      .seq h4 { color: #fff; font-size: 16.5px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.25; }
+      .seq p { font-size: 13.5px; color: var(--blanc-2); font-weight: 300; line-height: 1.55; }
+      @media (max-width: 1080px) { .seq { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 700px) { .seq { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .seq { grid-template-columns: 1fr; } }
+      .case-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: start; padding-bottom: 30px; }
+      @media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } }
+      .scurve { border: 1px solid var(--noir-line); background: #0b0d12; padding: 18px 18px 10px; margin: 0; }
+      .scurve svg { width: 100%; height: auto; display: block; }
+      .scurve figcaption { font-size: 12.5px; color: var(--blanc-3); line-height: 1.55; padding: 10px 2px 6px; }
+      .contrib { border: 1px solid rgba(126, 166, 232, 0.45); background: rgba(47, 90, 168, 0.1); padding: 22px 22px 6px; }
+      .contrib h4 { color: #fff; font-size: 17px; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.01em; }
+      .contrib li { position: relative; padding: 0 0 11px 20px; font-size: 14px; color: var(--blanc-2); font-weight: 300; line-height: 1.55; }
+      .contrib li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: #7ea6e8; }
+      .contrib-note { font-size: 13px; color: var(--blanc-3); border-top: 1px solid var(--noir-line); padding: 13px 0 14px; line-height: 1.55; }
+
+      /* ---------- planche BIM & matrice de compétences ---------- */
+      .sub-head { margin-top: 68px; margin-bottom: 6px; }
+      .sub-head .no { font-size: 12.5px; letter-spacing: 0.12em; color: #7ea6e8; display: block; margin-bottom: 10px; }
+      .sub-head h3 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+      .sub-head p { color: var(--blanc-2); font-weight: 300; font-size: 16px; max-width: 62ch; }
+      .matrix-wrap { margin-top: 68px; }
+      .matrix { border: 1px solid var(--noir-line); }
+      .mrow { display: grid; grid-template-columns: 170px 1.15fr 1fr; transition: background 0.35s; }
+      .mrow + .mrow { border-top: 1px solid var(--noir-line); }
+      .mrow:not(.head):hover { background: rgba(255, 255, 255, 0.03); }
+      .mrow.head { background: rgba(255, 255, 255, 0.04); }
+      .mcell { padding: 18px 20px; font-size: 14.5px; color: var(--blanc-2); font-weight: 300; line-height: 1.6; }
+      .mcell + .mcell { border-left: 1px solid var(--noir-line); }
+      .mcell.dom { color: #fff; font-weight: 700; font-size: 15.5px; letter-spacing: -0.01em; }
+      .mrow.head .mcell { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7ea6e8; font-weight: 600; padding: 12px 20px; }
+      @media (max-width: 860px) {
+        .mrow { grid-template-columns: 1fr; }
+        .mrow.head { display: none; }
+        .mcell { padding: 14px 18px; }
+        .mcell + .mcell { border-left: none; border-top: 1px dashed var(--noir-line); }
+        .mcell.dom { padding-bottom: 4px; font-size: 17px; }
+        .mcell.dom + .mcell { border-top: none; padding-top: 2px; }
+      }
+
+      /* ---------- livrables anonymisés ---------- */
+      .livrables { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ligne); border: 1px solid var(--encre); }
+      .livrable { background: var(--papier); padding: 24px 24px 26px; transition: background 0.35s; }
+      .livrable:hover { background: #fff; }
+      .livrable .ref { font-size: 11px; letter-spacing: 0.14em; color: var(--navy-fonce); text-transform: uppercase; display: block; margin-bottom: 10px; }
+      .livrable h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 8px; }
+      .livrable p { font-size: 14.5px; color: var(--encre-2); font-weight: 300; line-height: 1.6; }
+      @media (max-width: 860px) { .livrables { grid-template-columns: 1fr; } }
+
+      /* ---------- conversion recrutement ---------- */
+      .convert { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 54px; }
+      .btn-encre { background: var(--encre); color: #fff; border: 1px solid var(--encre); }
+      .btn-encre:hover { background: var(--navy-fonce); border-color: var(--navy-fonce); transform: translateY(-2px); box-shadow: 0 14px 28px rgba(22, 48, 92, 0.3); }
+      .btn-ligne { background: transparent; color: var(--encre); border: 1px solid var(--encre); }
+      .btn-ligne:hover { background: #fff; transform: translateY(-2px); }
+      .btn-wa { background: #128c4b; color: #fff; border: 1px solid #128c4b; }
+      .btn-wa:hover { background: #0d7340; border-color: #0d7340; transform: translateY(-2px); }
 
       /* ---------- finition premium ---------- */
       #scrollProgress {
@@ -476,6 +549,7 @@
           <a href="#projets">Fiches projets</a>
           <a href="#experience">Expérience</a>
           <a href="#competences">Compétences</a>
+          <a href="#livrables">Livrables</a>
           <a href="#contact">Contact</a>
         </nav>
         <span class="top-ed mono">Édition 2027</span>
@@ -503,11 +577,17 @@
               <p class="hero-ed mono">Édition <b>2027</b> — Portfolio de preuves</p>
               <h1 class="hero-name"><span class="l1">Yassine</span><span class="thin">Chliyeh</span></h1>
               <p class="hero-role mono">OPC · AMO · MOEX · Coordination BIM</p>
-              <p class="hero-line"><strong>Chef de Projet Senior OPC</strong> chez EMI Ingénierie à Marrakech, ingénieur d'État en génie civil. Je pilote des opérations par indicateurs — SPI / CPI, plans de rattrapage chiffrés — et chaque projet de ce portfolio est présenté comme une fiche chantier : rôle, périmètre, outils, résultat.</p>
+              <p class="hero-line">Je tiens les délais et les budgets de vos opérations : <strong>planning maîtrisé, coûts suivis au plus près, coordination sans clash</strong> — un pilotage par indicateurs (SPI / CPI), des écarts objectivés et des plans de rattrapage chiffrés, du premier planning à la réception.</p>
+              <div class="hero-proofs" aria-label="Preuves chiffrées">
+                <div><b>108 villas</b><span>Chrifia — suivi OPC en 3 zones, MOA CGI</span></div>
+                <div><b>7 M MAD</b><span>Projet OCP — BE &amp; contrôle qualité</span></div>
+                <div><b>BIM dès 2019</b><span>Offre BIM Autodesk — bureau MY INGR</span></div>
+              </div>
+              <p class="hero-sign mono">Signature — OPC · Coordination BIM · Automatisation Python</p>
               <div class="hero-cta">
-                <a class="btn btn-solid" href="#projets">Voir les fiches projets</a>
+                <a class="btn btn-solid" href="mailto:d.yassine.chliyeh@gmail.com?subject=Recrutement%20-%20Poste%20OPC%20%2F%20BIM&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20d%27un%20poste%20OPC%20%2F%20BIM.%0A">Recruter Yassine</a>
+                <a class="btn btn-ghost" href="#projets">Voir les fiches projets</a>
                 <a class="btn btn-ghost" href="data:application/octet-stream;base64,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" download="CV-Yassine-Chliyeh-OPC-BIM.pdf">Télécharger le CV ↓</a>
-                <a class="btn btn-ghost" href="#contact">Me contacter</a>
               </div>
               <div class="hero-cartouche mono" aria-hidden="true">
                 <div>Projet<b>Portfolio OPC / BIM</b></div>
@@ -565,18 +645,72 @@
           <p class="sec-sub rv">Chaque opération est documentée comme une fiche technique : <strong>le rôle tenu, le périmètre, les outils utilisés et le résultat chiffré</strong> — la lecture qu'attend un recruteur OPC / BIM.</p>
 
           <article class="fiche rv">
-            <div class="fiche-head mono"><span>Fiche F-01 — Résidentiel</span><span class="statut">En cours — suivi OPC actif</span></div>
+            <div class="fiche-head mono"><span>Étude de cas EC-01 — Résidentiel</span><span class="statut">En cours — suivi OPC actif</span></div>
             <div class="fiche-body">
-              <h3>Complexe Résidentiel Chrifia</h3>
+              <h3>Complexe Résidentiel Chrifia — étude de cas OPC</h3>
               <div class="fiche-client">Maître d'ouvrage : CGI — Domaine Noria · Suivi OPC : EMI Ingénierie</div>
-              <p>Programme de 108 villas R+1 organisé en trois zones de 36 villas. Pilotage d'avancement par zones et par indicateurs de performance, analyse des écarts planning / coûts et plan de rattrapage par renfort de ressources (+25) après identification d'un retard de 21 jours.</p>
+              <p>Une opération suivie comme un cas d'école de pilotage : un diagnostic chiffré par la valeur acquise, un retard objectivé sur le planning, puis une décision de rattrapage dimensionnée — en cinq séquences.</p>
+
+              <div class="zones" role="img" aria-label="Diagramme du programme : 108 villas R+1 réparties en trois zones A, B et C de 36 villas chacune">
+                <div class="zone"><span class="mono">Zone A</span><b>36 villas R+1</b></div>
+                <div class="zone"><span class="mono">Zone B</span><b>36 villas R+1</b></div>
+                <div class="zone"><span class="mono">Zone C</span><b>36 villas R+1</b></div>
+                <div class="zone total"><span class="mono">Programme</span><b>108 villas R+1</b></div>
+              </div>
+
+              <ol class="seq">
+                <li><span class="s-no mono">01 — Contexte</span><h4>108 villas, 3 zones</h4><p>Programme résidentiel R+1 au Domaine Noria pour CGI, suivi OPC par EMI Ingénierie, avancement relevé zone par zone.</p></li>
+                <li><span class="s-no mono">02 — Diagnostic</span><h4>SPI 0,83 · CPI 0,96</h4><p>La valeur acquise accuse un retard d'avancement (SPI &lt; 1) et un coût légèrement supérieur à la valeur produite (CPI &lt; 1).</p></li>
+                <li><span class="s-no mono">03 — Écart</span><h4>21 jours de retard</h4><p>Le retard est mesuré et objectivé sur le planning de référence, zone par zone, avant toute décision.</p></li>
+                <li><span class="s-no mono">04 — Décision</span><h4>+25 ressources</h4><p>Plan de rattrapage engagé par un renfort de 25 ressources affecté aux zones en écart.</p></li>
+                <li><span class="s-no mono">05 — Résultat</span><h4>Rattrapage suivi</h4><p>Le plan est déployé et l'avancement continue d'être mesuré aux mêmes indicateurs à chaque relevé, jusqu'à résorption constatée de l'écart.</p></li>
+              </ol>
+
+              <div class="case-grid">
+                <figure class="scurve">
+                  <svg viewBox="0 0 640 330" role="img" aria-label="Courbe d'avancement schématique : la courbe réelle se situe sous la courbe prévue à la date de relevé, écart correspondant au SPI de 0,83">
+                    <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+                      <line x1="56" y1="92.5" x2="612" y2="92.5" />
+                      <line x1="56" y1="155" x2="612" y2="155" />
+                      <line x1="56" y1="217.5" x2="612" y2="217.5" />
+                    </g>
+                    <g stroke="rgba(255,255,255,0.3)" stroke-width="1">
+                      <line x1="56" y1="30" x2="56" y2="280" />
+                      <line x1="56" y1="280" x2="612" y2="280" />
+                    </g>
+                    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#8b909c">
+                      <text x="48" y="34" text-anchor="end">100 %</text>
+                      <text x="48" y="159" text-anchor="end">50 %</text>
+                      <text x="48" y="284" text-anchor="end">0 %</text>
+                      <text x="612" y="306" text-anchor="end">Temps</text>
+                    </g>
+                    <path d="M56,280 C180,274 240,232 320,168 C380,120 420,104 452,96 C500,72 560,40 612,32" fill="none" stroke="#7ea6e8" stroke-width="3" stroke-linecap="round" />
+                    <path d="M56,280 C180,276 250,244 330,196 C390,160 425,148 452,140" fill="none" stroke="#35c26e" stroke-width="3" stroke-linecap="round" />
+                    <line x1="452" y1="30" x2="452" y2="280" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="5 5" />
+                    <circle cx="452" cy="96" r="5" fill="#7ea6e8" />
+                    <circle cx="452" cy="140" r="5" fill="#35c26e" />
+                    <g font-family="IBM Plex Mono, monospace" font-size="12.5">
+                      <text x="600" y="24" text-anchor="end" fill="#7ea6e8">Prévu</text>
+                      <text x="440" y="88" text-anchor="end" fill="#a9c3ef">à la date de relevé</text>
+                      <text x="440" y="152" text-anchor="end" fill="#7fd79b">Réel</text>
+                      <text x="464" y="122" fill="#f5f6f8">Écart — SPI 0,83</text>
+                      <text x="452" y="306" text-anchor="middle" fill="#8b909c">Relevé</text>
+                    </g>
+                  </svg>
+                  <figcaption>Courbe d'avancement schématique, tracée à partir des indicateurs relevés : à la date de relevé, l'écart entre prévu et réel correspond au SPI de 0,83 ; le CPI relevé sur la même période est de 0,96.</figcaption>
+                </figure>
+                <div class="contrib">
+                  <h4>Ma contribution</h4>
+                  <ul>
+                    <li>Ordonnancement et pilotage OPC du suivi d'avancement, zone par zone</li>
+                    <li>Relevé et calcul des indicateurs de valeur acquise SPI / CPI à chaque période</li>
+                    <li>Analyse des écarts planning / coûts et objectivation du retard de 21 jours</li>
+                    <li>Construction du plan de rattrapage : renfort de 25 ressources sur les zones en écart</li>
+                  </ul>
+                  <p class="contrib-note">Les rapports d'avancement du projet documentent ces indicateurs. Le retard n'est pas présenté comme résorbé : le plan de rattrapage est engagé et son effet reste suivi aux relevés suivants.</p>
+                </div>
+              </div>
             </div>
-            <dl class="fiche-grid">
-              <div class="fiche-cell"><dt class="mono">Rôle</dt><dd>Chef de Projet Senior OPC — ordonnancement, pilotage, coordination des intervenants</dd></div>
-              <div class="fiche-cell"><dt class="mono">Périmètre</dt><dd>108 villas R+1, zones A / B / C de 36 villas, suivi d'avancement et réunions de chantier</dd></div>
-              <div class="fiche-cell"><dt class="mono">Outils</dt><dd>Planning OPC, courbes d'avancement, indicateurs de valeur acquise SPI / CPI</dd></div>
-              <div class="fiche-cell result"><dt class="mono">Résultat chiffré</dt><dd><b>SPI <i><span class="count" data-count="0.83" data-decimals="2">0,83</span></i> · CPI <i><span class="count" data-count="0.96" data-decimals="2">0,96</span></i></b>écarts mesurés, retard de 21 jours objectivé, plan de rattrapage engagé</dd></div>
-            </dl>
           </article>
 
           <article class="fiche rv">
@@ -625,7 +759,7 @@
           </article>
 
           <div class="cartouche mono rv" aria-hidden="true">
-            <div>Planche<b>02 — Fiches chantier F-01 → F-04</b></div>
+            <div>Planche<b>02 — Étude de cas EC-01 + fiches F-02 → F-04</b></div>
             <div>Échelle<b>Détail — par opération</b></div>
             <div>Indice<b>C</b></div>
             <div>Contrôle<b>Résultats chiffrés joints</b></div>
@@ -744,11 +878,36 @@
             </div>
           </div>
 
-          <div class="workflow rv" aria-label="Workflow de coordination BIM">
-            <div class="wf"><span class="n mono">ÉTAPE 01</span><h4>Modéliser</h4><p>Maquettes Revit par lot, niveaux de détail adaptés à la phase.</p></div>
-            <div class="wf"><span class="n mono">ÉTAPE 02</span><h4>Fédérer &amp; détecter</h4><p>Assemblage Navisworks, clash detection et registre des conflits.</p></div>
-            <div class="wf"><span class="n mono">ÉTAPE 03</span><h4>Contrôler</h4><p>Vérification Solibri et conformité ISO 19650 avant diffusion.</p></div>
-            <div class="wf"><span class="n mono">ÉTAPE 04</span><h4>Piloter</h4><p>Planning OPC aligné sur la maquette, avancement SPI / CPI.</p></div>
+          <div class="sub-head rv">
+            <span class="no mono">PLANCHE BIM</span>
+            <h3>Coordination Workflow</h3>
+            <p>De la maquette de chaque lot à la diffusion contrôlée : la chaîne de coordination BIM mise en œuvre en six étapes, de Revit à l'environnement de données commun.</p>
+          </div>
+
+          <div class="workflow rv" aria-label="Workflow de coordination BIM en six étapes">
+            <div class="wf"><span class="n mono">ÉTAPE 01</span><h4>Modèles Revit par lot</h4><p>Maquettes architecture, structure et fluides produites dans Revit, niveaux d'information adaptés à la phase du projet.</p></div>
+            <div class="wf"><span class="n mono">ÉTAPE 02</span><h4>Fédération Navisworks</h4><p>Assemblage des maquettes des lots en un modèle fédéré unique, base de travail de la revue de coordination.</p></div>
+            <div class="wf"><span class="n mono">ÉTAPE 03</span><h4>Clash detection</h4><p>Détection systématique des conflits — structure, réseaux, architecture — avant qu'ils n'atteignent le chantier.</p></div>
+            <div class="wf"><span class="n mono">ÉTAPE 04</span><h4>Registre des clashs</h4><p>Chaque conflit est enregistré, classé, affecté à un responsable et suivi en revue de coordination jusqu'à clôture.</p></div>
+            <div class="wf"><span class="n mono">ÉTAPE 05</span><h4>Contrôle Solibri</h4><p>Vérification par règles de la conformité et de la qualité des maquettes — classifications, informations, géométrie — avant diffusion.</p></div>
+            <div class="wf"><span class="n mono">ÉTAPE 06</span><h4>Diffusion ISO 19650</h4><p>Livraison via l'environnement de données commun (CDE) : statuts des documents et circuits de validation selon la norme ISO 19650.</p></div>
+          </div>
+
+          <div class="matrix-wrap rv">
+            <div class="sub-head" style="margin-top:0">
+              <span class="no mono">MATRICE</span>
+              <h3>Compétences par domaine</h3>
+              <p>Chaque domaine est rattaché à la réalisation qui le prouve dans ce portfolio — aucun niveau n'est déclaré sans preuve associée.</p>
+            </div>
+            <div class="matrix" role="table" aria-label="Matrice de compétences par domaine, avec preuve associée">
+              <div class="mrow head" role="row"><div class="mcell">Domaine</div><div class="mcell">Savoir-faire</div><div class="mcell">Preuve associée</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">OPC</div><div class="mcell">Ordonnancement, planning d'exécution et chemin critique, suivi par indicateurs SPI / CPI, plans de rattrapage chiffrés</div><div class="mcell">Chrifia : SPI 0,83 / CPI 0,96 relevés, retard de 21 jours objectivé, renfort de 25 ressources</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">AMO</div><div class="mcell">Assistance au maître d'ouvrage : appui technique, études et suivi documentaire des opérations</div><div class="mcell">MY INGR s.a.r.l (2017–2021) — assistance technique à la maîtrise d'ouvrage</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">MOEX</div><div class="mcell">Suivi d'exécution, visas des études d'exécution, contrôle de conformité et contrôle qualité des ouvrages</div><div class="mcell">EST Building : projet OCP de 7 M MAD, responsabilité BE &amp; contrôle qualité ; STE-ESIM (2018–2024)</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">Coordination BIM</div><div class="mcell">Modélisation Revit, fédération Navisworks et clash detection, contrôle Solibri, processus ISO 19650 et CDE</div><div class="mcell">Offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">Automatisation</div><div class="mcell">Python : calcul paramétré de quantités, contrôles de cohérence plans / avant-métré / devis, tests de régression ; Dynamo dans Revit</div><div class="mcell">Bloc sanitaire scolaire : 153 908,30 MAD TTC réconciliés entre plans, tableur et Python — écart final 0,00 MAD</div></div>
+              <div class="mrow" role="row"><div class="mcell dom">Management</div><div class="mcell">Direction d'un bureau d'études, coordination des intervenants, animation des réunions de chantier et reporting d'avancement</div><div class="mcell">Fondateur de MY INGR ; coordination OPC des intervenants sur Chrifia chez EMI Ingénierie</div></div>
+            </div>
           </div>
 
           <div class="duo">
@@ -772,7 +931,29 @@
             <div>Planche<b>04 — Outils en production</b></div>
             <div>Échelle<b>Usage réel — par mission</b></div>
             <div>Indice<b>C</b></div>
-            <div>Contrôle<b>Workflow BIM en 4 étapes</b></div>
+            <div>Contrôle<b>Workflow BIM en 6 étapes + matrice</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PLANCHE 05 — LIVRABLES ANONYMISÉS — PAPIER ============ -->
+      <section class="planche" id="livrables">
+        <div class="wrap">
+          <div class="sec-head rv"><span class="no mono">PLANCHE / 05</span><h2>Livrables professionnels</h2></div>
+          <p class="sec-sub rv">Les documents produits en mission, présentés ici <strong>anonymisés</strong> : intitulés et contenus types, sans aucune donnée client.</p>
+          <div class="livrables rv">
+            <div class="livrable"><span class="ref mono">LV-01 — Pilotage OPC</span><h3>Rapport d'avancement OPC</h3><p>Avancement par zones, indicateurs SPI / CPI, écarts commentés et actions correctives proposées au maître d'ouvrage.</p></div>
+            <div class="livrable"><span class="ref mono">LV-02 — Planning</span><h3>Planning de rattrapage</h3><p>Planning recadré sur le chemin critique, renforts de ressources dimensionnés et jalons de contrôle du rattrapage.</p></div>
+            <div class="livrable"><span class="ref mono">LV-03 — Coordination</span><h3>Compte rendu de réunion de chantier</h3><p>Décisions prises, réserves relevées et actions affectées à chaque intervenant, avec délais.</p></div>
+            <div class="livrable"><span class="ref mono">LV-04 — BIM</span><h3>Registre de clashs</h3><p>Conflits détectés sur le modèle fédéré, responsables désignés et statuts de résolution suivis en revue.</p></div>
+            <div class="livrable"><span class="ref mono">LV-05 — Économie</span><h3>Avant-métré &amp; devis réconciliés</h3><p>Quantités contrôlées entre plans, tableur et calcul Python, écarts justifiés ligne par ligne.</p></div>
+            <div class="livrable"><span class="ref mono">LV-06 — Qualité</span><h3>Fiche de contrôle qualité</h3><p>Points de contrôle des ouvrages, vérification de conformité et suivi de la levée des réserves.</p></div>
+          </div>
+          <div class="cartouche mono rv" aria-hidden="true">
+            <div>Planche<b>05 — Livrables LV-01 → LV-06</b></div>
+            <div>Échelle<b>Documents types</b></div>
+            <div>Indice<b>C</b></div>
+            <div>Contrôle<b>Anonymisés — sans données clients</b></div>
           </div>
         </div>
       </section>
@@ -780,9 +961,15 @@
       <!-- ============ CONTACT — PAPIER ============ -->
       <div class="contact" id="contact">
         <div class="wrap">
-          <div class="ed mono rv">Planche 05 — Contact · Édition 2027</div>
+          <div class="ed mono rv">Planche 06 — Contact · Édition 2027</div>
           <h2 class="rv">Travaillons<br /><span class="thin">ensemble.</span></h2>
           <p class="rv">Pour une mission OPC, AMO, MOEX ou de coordination BIM — en marché public ou privé — je suis joignable directement par email, par téléphone ou via LinkedIn.</p>
+          <div class="convert rv">
+            <a class="btn btn-encre" href="mailto:d.yassine.chliyeh@gmail.com?subject=Recrutement%20-%20Poste%20OPC%20%2F%20BIM&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20d%27un%20poste%20OPC%20%2F%20BIM.%0A">Recruter Yassine</a>
+            <a class="btn btn-ligne" href="mailto:d.yassine.chliyeh@gmail.com?subject=Mission%20OPC%20-%20Demande%20d%27information&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20souhaite%20vous%20proposer%20une%20mission%20OPC.%0A">Mission OPC</a>
+            <a class="btn btn-ligne" href="mailto:d.yassine.chliyeh@gmail.com?subject=Mission%20BIM%20-%20Demande%20d%27information&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20souhaite%20vous%20proposer%20une%20mission%20de%20coordination%20BIM.%0A">Mission BIM</a>
+            <a class="btn btn-wa" href="https://wa.me/212661757248?text=Bonjour%20Yassine%2C%20je%20vous%20contacte%20au%20sujet%20d%27une%20mission%20OPC%20%2F%20BIM." target="_blank" rel="noopener">WhatsApp pro</a>
+          </div>
           <div class="contact-rows rv">
             <a class="contact-row" href="mailto:d.yassine.chliyeh@gmail.com">
               <span class="cr-label">Email</span>
@@ -791,6 +978,10 @@
             <a class="contact-row" href="tel:+212661757248">
               <span class="cr-label">Téléphone</span>
               <span class="cr-val">+212 661 757 248</span>
+            </a>
+            <a class="contact-row" href="https://wa.me/212661757248?text=Bonjour%20Yassine%2C%20je%20vous%20contacte%20au%20sujet%20d%27une%20mission%20OPC%20%2F%20BIM." target="_blank" rel="noopener">
+              <span class="cr-label">WhatsApp</span>
+              <span class="cr-val">Discuter sur WhatsApp ↗</span>
             </a>
             <a class="contact-row" href="https://www.linkedin.com/in/yassine-chliyeh" target="_blank" rel="noopener">
               <span class="cr-label">LinkedIn</span>
