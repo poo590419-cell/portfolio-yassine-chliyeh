@@ -369,6 +369,31 @@
       @media (max-width: 980px) { .be-lots { grid-template-columns: 1fr 1fr; } .be-lot.wide { grid-column: span 2; } }
       @media (max-width: 560px) { .be-lots { grid-template-columns: 1fr; } .be-lot.wide { grid-column: span 1; } }
 
+      /* ---------- réalisations types (planche 02) ---------- */
+      .types-head { margin-top: 64px; margin-bottom: 6px; }
+      .types-head .no { font-size: 12.5px; letter-spacing: 0.12em; color: #7ea6e8; display: block; margin-bottom: 10px; }
+      .types-head h3 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+      .types-head p { color: var(--blanc-2); font-weight: 300; font-size: 16px; max-width: 64ch; }
+      .types-head p strong { color: #fff; font-weight: 600; }
+      .types-tag {
+        display: inline-flex; align-items: center; gap: 9px; margin-top: 18px;
+        border: 1px solid rgba(126, 166, 232, 0.55); color: #a9c3ef;
+        padding: 9px 16px; border-radius: 999px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+      }
+      .types-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ea6e8; flex: none; }
+      .types-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--noir-line); border: 1px solid var(--noir-line); margin-top: 30px; }
+      .type-card { background: #0b0d12; padding: 24px 24px 26px; transition: background 0.35s; }
+      .type-card:hover { background: rgba(255, 255, 255, 0.035); }
+      .type-card .t-no { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7ea6e8; display: block; margin-bottom: 10px; }
+      .type-card h4 { color: #fff; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin: 0 0 9px; }
+      .type-card p { font-size: 14px; color: var(--blanc-2); font-weight: 300; line-height: 1.6; }
+      .type-card .t-link { display: block; margin-top: 13px; padding-top: 11px; border-top: 1px dashed rgba(255,255,255,0.18); font-size: 12.5px; line-height: 1.55; color: var(--blanc-3); }
+      .type-card .t-link b { color: #7ea6e8; font-weight: 600; }
+      .types-note { margin-top: 22px; font-size: 13.5px; color: var(--blanc-3); font-weight: 300; line-height: 1.6; max-width: 74ch; }
+      .types-note strong { color: #fff; font-weight: 600; }
+      .types-note a { color: #a9c3ef; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 860px) { .types-grid { grid-template-columns: 1fr; } .type-card { padding: 22px 20px 24px; } }
+
       /* ---------- expérience ---------- */
       .xp { border-top: 1px solid var(--encre); }
       .xp-row {
@@ -806,8 +831,68 @@
             </dl>
           </article>
 
+          <div class="types-head rv">
+            <span class="no mono">RÉALISATIONS TYPES</span>
+            <h3>Types de projets &amp; missions</h3>
+            <p>Huit familles d'opérations du génie civil <strong>tous corps d'état</strong>, présentées comme des <strong>types de projets et de missions</strong> — études, coordination et suivi — et non comme des opérations nommées. Chaque carte est reliée, quand elle existe, à la preuve documentée de ce portfolio.</p>
+            <span class="types-tag mono">Réalisations types — détail des références sur demande</span>
+          </div>
+
+          <div class="types-grid rv" aria-label="Réalisations types : huit familles de projets et missions en génie civil">
+            <div class="type-card">
+              <span class="t-no mono">Type T-01 — Voirie</span>
+              <h4>Piste &amp; voirie rurale / urbaine</h4>
+              <p>Tracé et plateforme de pistes et voiries : terrassement de la plateforme, couches de forme et de chaussée, profil en long et en travers, bordures, trottoirs et accès — études de voirie, implantation et suivi d'exécution.</p>
+              <span class="t-link"><b>Repère portfolio —</b> trottoir périphérique et rampe d'accès étudiés sur le bloc sanitaire scolaire (fiche F-04).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-02 — Ouvrages d'art</span>
+              <h4>Ouvrage d'art — dalot &amp; mur de soutènement</h4>
+              <p>Ouvrages de franchissement et de soutènement en béton armé : dalots et cadres, murs de soutènement — implantation, fondations, ferraillage, coffrage, bétonnage et contrôle de conformité des ouvrages.</p>
+              <span class="t-link"><b>Repère portfolio —</b> études de structure béton armé et plans d'exécution du bureau MY INGR (fiche F-03).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-03 — VRD lotissement</span>
+              <h4>VRD lotissement — assainissement &amp; eau potable</h4>
+              <p>Réseaux d'un lotissement : assainissement des eaux usées et pluviales, adduction d'eau potable, regards et raccordements, voirie et réseaux divers coordonnés avant exécution — plans de réseaux, profils et avant-métrés.</p>
+              <span class="t-link"><b>Preuve associée —</b> VRD &amp; assainissement du bloc sanitaire : fosse septique 3 m³, puits d'infiltration, réseaux EU / EV (fiche F-04).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-04 — Structure bâtiment</span>
+              <h4>Structure béton armé — bâtiment R+5</h4>
+              <p>Ossature complète d'un bâtiment en béton armé : fondations, poteaux, poutres, dalles et voiles, dimensionnement parasismique, notes de calcul, plans de coffrage et de ferraillage et suivi de conformité en exécution.</p>
+              <span class="t-link"><b>Preuves associées —</b> structures BA chez MY INGR (F-03) ; gros œuvre des 108 villas R+1 de Chrifia suivi en OPC (EC-01).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-05 — Charpente</span>
+              <h4>Charpente métallique</h4>
+              <p>Structures métalliques : conception et dimensionnement des éléments porteurs, plans d'exécution et d'atelier, assemblages, coordination avec le gros œuvre et contrôle de la mise en œuvre.</p>
+              <span class="t-link"><b>Preuve associée —</b> structures en charpente métallique étudiées au bureau MY INGR s.a.r.l, 2017–2021 (fiche F-03).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-06 — Lots techniques</span>
+              <h4>Électricité &amp; lots techniques</h4>
+              <p>Électricité bâtiment et lots techniques : schéma unifilaire, protections et différentiels, éclairage, ventilation et équipements — coordination des réservations et des passages de réseaux avec la structure avant exécution.</p>
+              <span class="t-link"><b>Preuve associée —</b> lot électricité du bloc sanitaire : LED IP65, différentiel 30 mA, schéma unifilaire (fiche F-04).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-07 — Terrassement</span>
+              <h4>Terrassement &amp; fondations</h4>
+              <p>Terrassements généraux et en fouilles, plateformes et remblais, fondations superficielles — semelles isolées et filantes, longrines — avec quantités contrôlées à l'avant-métré et réception des fonds de fouille.</p>
+              <span class="t-link"><b>Repère portfolio —</b> fouilles, semelles et longrines calculés dans l'avant-métré du bloc sanitaire scolaire (fiche F-04).</span>
+            </div>
+            <div class="type-card">
+              <span class="t-no mono">Type T-08 — Pilotage OPC</span>
+              <h4>Coordination OPC — chantier TCE</h4>
+              <p>Ordonnancement, pilotage et coordination d'un chantier tous corps d'état : planning d'exécution et chemin critique, réunions de chantier, suivi d'avancement par indicateurs et plans de rattrapage chiffrés.</p>
+              <span class="t-link"><b>Preuve associée —</b> suivi OPC de Chrifia chez EMI Ingénierie : SPI 0,83 / CPI 0,96, retard de 21 jours objectivé, renfort de 25 ressources (EC-01).</span>
+            </div>
+          </div>
+
+          <p class="types-note rv"><strong>Lecture honnête de ces cartes :</strong> ce sont des types de projets et de missions du parcours génie civil — aucun nom de client, de ville, de date ni de montant n'y est attaché. Les références documentées restent les fiches ci-dessus (Chrifia, OCP, MY INGR, bloc sanitaire) ; <a href="mailto:d.yassine.chliyeh@gmail.com?subject=R%C3%A9f%C3%A9rences%20projets%20-%20Demande%20de%20d%C3%A9tail&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20souhaite%20le%20d%C3%A9tail%20de%20vos%20r%C3%A9f%C3%A9rences%20projets.%0A">le détail des références est disponible sur demande</a>.</p>
+
           <div class="cartouche mono rv" aria-hidden="true">
-            <div>Planche<b>02 — Étude de cas EC-01 + fiches F-02 → F-04</b></div>
+            <div>Planche<b>02 — Étude de cas EC-01 + fiches F-02 → F-04 + types T-01 → T-08</b></div>
             <div>Échelle<b>Détail — par opération</b></div>
             <div>Indice<b>C</b></div>
             <div>Contrôle<b>Résultats chiffrés joints</b></div>
