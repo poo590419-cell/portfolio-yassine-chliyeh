@@ -569,6 +569,130 @@
         nav.main a::after { left: 8px; right: 8px; }
       }
     </style>
+    <style>
+      /* ================================================================
+         AÉRATION RADICALE — « mazal kaykhna9 » → on enlève, on espace
+         · Fond presque blanc chaud, un seul ton d'un écran à l'autre
+         · Sections espacées φ × 2 (110 → 178) : le vide fait le luxe
+         · Aucune bordure lourde : les cartes deviennent du texte libre,
+           séparées par l'air, pas par des lignes
+         · Pastels très doux : bleu-gris et sable à peine perceptibles
+         · Photo plus petite, entourée d'air ; ombres quasi supprimées
+         · Titres allégés (graisse 600, casse normale, interligne large)
+         · Mouvement presque immobile : fondu lent, 10 px maximum
+         ================================================================ */
+      :root {
+        --papier: #FDFBF8;
+        --ivoire: #FFFFFF;
+        --sable: #FBF8F3;
+        --carte: #FFFFFF;
+        --encre: #33424D;
+        --encre-2: #71828C;
+        --encre-3: #ACB9BF;
+        --blanc: #33424D;
+        --blanc-2: #71828C;
+        --gris: #ACB9BF;
+        --ligne: #EFECE6;
+        --ligne-noir: #EFECE6;
+        --bleu: #7E97A6;
+        --bleu-clair: #C3D3DB;
+        --bronze: #CFC6B2;
+        --bronze-clair: #7E97A6;
+        --bronze-fonce: #7E97A6;
+      }
+      body { background: var(--papier); line-height: 1.75; }
+      ::selection { background: var(--bleu-clair); color: #33424D; }
+
+      /* ---------- navigation : légère, presque invisible ---------- */
+      .topbar { background: rgba(253, 251, 248, 0.88); border-bottom: 1px solid #F4F1EB; }
+      .topbar-in { min-height: 60px; }
+      .brand { font-weight: 500; font-size: 15px; }
+      .brand span { color: var(--encre-3); }
+      nav.main a { font-weight: 400; color: var(--encre-2); }
+      nav.main a::after { background: var(--bleu-clair); }
+
+      /* ---------- HERO : plus de grille, plus de chemin, juste l'air ---------- */
+      .hero { background: var(--papier); animation: none; min-height: 0; }
+      .hero-path { display: none; }
+      .hero-in { padding: 68px 26px 110px; }
+      .hero-grid { gap: 68px; align-items: center; }
+      .hero-photo { align-items: center; padding: 26px 0; }
+      .hero-founder {
+        height: min(54vh, 520px); height: min(54svh, 520px);
+        filter: contrast(1.01) saturate(0.97) drop-shadow(0 18px 30px rgba(90, 110, 120, 0.10));
+        animation-duration: 1.4s;
+      }
+      .hero-text > * { animation-duration: 1.3s; }
+      .hero-name { font-weight: 700; }
+      .hero-promise { color: var(--encre-2); }
+      .hero-proofs { border-top-color: #F2EFE9; border-bottom-color: #F2EFE9; }
+      @media (max-width: 900px) {
+        .hero-in { padding: 42px 20px 68px; }
+        .hero-founder { height: min(42vh, 400px); height: min(42svh, 400px); }
+      }
+
+      /* ---------- ÉCRANS : rythme φ × 2, titres aérés ---------- */
+      .ecran { padding: 178px 0; }
+      .contact { padding: 178px 0 68px; }
+      @media (max-width: 860px) { .ecran { padding: 110px 0; } .contact { padding: 110px 0 42px; } }
+      .ecran-papier, .ecran-sable { background: var(--papier); }
+      .ecran-ivoire { background: var(--ivoire); }
+      .sec-head { margin-bottom: 68px; }
+      .sec-head h2, .profil-text h2 {
+        text-transform: none; font-weight: 600; letter-spacing: -0.015em; line-height: 1.18;
+      }
+      .sec-sub { color: var(--encre-2); }
+      .contact h2 { font-weight: 700; text-transform: none; letter-spacing: -0.02em; }
+
+      /* ---------- boutons pastel ---------- */
+      .btn-solid { background: var(--bleu); border-color: var(--bleu); }
+      .btn-solid:hover { background: #68808E; border-color: #68808E; }
+      .btn-ghost { border-color: #DDE3E6; color: var(--encre-2); }
+      .btn-ghost:hover { border-color: var(--bleu-clair); color: var(--bleu); transform: none; }
+      .btn-wa { background: #93BCA6; border-color: #93BCA6; }
+      .btn-wa:hover { background: #7FAE94; border-color: #7FAE94; }
+
+      /* ---------- Profil : photo libre, sans cadre décalé ni ombre ---------- */
+      .profil-photo::before { display: none; }
+      .profil-photo img { border: none; box-shadow: 0 18px 44px rgba(90, 110, 120, 0.08); animation: none; }
+      .profil-badge { border: none; background: rgba(255, 255, 255, 0.92); box-shadow: 0 8px 24px rgba(90, 110, 120, 0.08); }
+      .reperes { border-top: none; margin-top: 42px; }
+      .reperes li { border-bottom: 1px solid #F4F1EB; }
+
+      /* ---------- Preuves : les métriques respirent sans boîte ---------- */
+      .fiche { border-top: 1px solid #F2EFE9; padding: 68px 0; }
+      .fiche:last-child { border-bottom: none; }
+      .metrics { border: none; background: transparent; gap: 26px 42px; }
+      .metric { padding: 0; }
+      .metric + .metric { border-left: none; }
+      @media (max-width: 700px) { .metric + .metric { border-top: none; } .fiche { padding: 42px 0; } }
+
+      /* ---------- Parcours : lignes à peine visibles, faits sans grille ---------- */
+      .xp { border-top: none; }
+      .xp-row { border-bottom: 1px solid #F4F1EB; padding: 42px 0; }
+      .facts { background: transparent; border: none; gap: 42px 68px; margin-top: 68px; }
+      .fact { background: transparent; padding: 0; }
+
+      /* ---------- Expertise : quatre domaines en texte libre ---------- */
+      .dom-grid { background: transparent; border: none; gap: 68px; }
+      .dom { background: transparent; padding: 0; }
+      .dom .preuve { border-top: none; padding-top: 0; margin-top: 16px; }
+      .tags span { border: none; background: #F5F2EC; color: var(--encre-2); }
+      .principes { border-top: 1px solid #F4F1EB; }
+
+      /* ---------- Contact & formulaire : calme plat ---------- */
+      .contact { background: var(--ivoire); }
+      .contact-rows { border-top: 1px solid #F2EFE9; }
+      .contact-row { border-bottom: 1px solid #F4F1EB; }
+      .cform { border-color: #F0EDE7; box-shadow: none; }
+      .field input, .field select, .field textarea { border-color: #E9E5DD; background: #FDFBF8; }
+
+      /* ---------- mouvement : un souffle, pas une animation ---------- */
+      .rv { transform: translateY(10px); transition: opacity 1.4s ease, transform 1.4s ease; }
+      .rv-l, .rv-r { transform: translateY(10px); }
+      .rv-d1 { transition-delay: 0.15s; }
+      .rv-d2 { transition-delay: 0.3s; }
+    </style>
   </head>
 
   <body>
@@ -633,8 +757,8 @@
             <div class="profil-text rv rv-r">
               <p class="sec-kicker mono">Profil</p>
               <h2>Assis à la table<br /><span class="thin">des décisions</span></h2>
-              <p>Ingénieur d'État en génie civil, je pilote des opérations de construction depuis plus de dix ans. Mon parcours commence <strong>sur le terrain en 2013</strong>, passe par le bureau d'études, puis par l'entrepreneuriat — <strong>j'ai fondé et dirigé mon propre bureau d'études</strong> — avant la direction de projet OPC que j'exerce aujourd'hui en senior.</p>
-              <p>À cette table se croisent le planning, les coûts et tous les corps d'état. Mon rôle : <strong>voir l'écart avant qu'il ne coûte</strong>, le mesurer, puis le transformer en décision. Les dossiers qui suivent le démontrent, chiffres à l'appui — les clients y sont anonymisés, les résultats non.</p>
+              <p>Ingénieur d'État en génie civil, je pilote des opérations depuis 2013 — du terrain au bureau d'études, puis <strong>fondateur de mon propre bureau d'études</strong>, jusqu'à la direction de projet OPC.</p>
+              <p>Mon rôle : <strong>voir l'écart avant qu'il ne coûte</strong>, le mesurer, le transformer en décision. Clients anonymisés, résultats chiffrés.</p>
               <ul class="reperes">
                 <li><span class="yr mono">2013</span><span><b>Le terrain</b> — suivi de chantier, là où tout commence</span></li>
                 <li><span class="yr mono">2017</span><span><b>MY INGR s.a.r.l</b> — bureau d'études fondé et dirigé</span></li>
@@ -652,17 +776,17 @@
           <div class="sec-head rv">
             <p class="sec-kicker mono">Preuves</p>
             <h2>Trois dossiers,<br />des chiffres vérifiables</h2>
-            <p class="sec-sub">Pas de promesses : <strong>le rôle tenu, le périmètre et le résultat mesuré</strong>. Les clients sont anonymisés ; le détail des références est disponible sur demande.</p>
+            <p class="sec-sub">Le rôle tenu, le périmètre, le résultat mesuré. <strong>Références détaillées sur demande.</strong></p>
           </div>
 
           <article class="fiche rv" id="cas-residentiel">
             <div class="fiche-top"><span class="fiche-ref mono">OPC — Résidentiel</span><span class="fiche-statut">Suivi OPC en cours · client et site anonymisés</span></div>
             <h3>Opération résidentielle — 108 villas R+1</h3>
-            <p>Suivi OPC au sein d'un bureau d'ingénierie : avancement relevé zone par zone (A, B, C — 36 villas chacune) et comparé au planning de référence. L'écart est objectivé par la valeur acquise, remonté à sa cause, puis traité par un plan de rattrapage dimensionné. <strong>Le retard n'est pas présenté comme résorbé</strong> : son effet reste suivi aux relevés suivants.</p>
+            <p>Suivi OPC au sein d'un bureau d'ingénierie : avancement relevé zone par zone (A, B, C — 36 villas chacune), écart objectivé par la valeur acquise, puis <strong>plan de rattrapage dimensionné</strong>.</p>
             <dl class="metrics">
-              <div class="metric"><dt class="mono">Avancement — valeur acquise</dt><dd><b>SPI <i>0,83</i> · CPI <i>0,96</i></b>Retard d'avancement mesuré, coût légèrement supérieur à la valeur produite</dd></div>
+              <div class="metric"><dt class="mono">Avancement — valeur acquise</dt><dd><b>SPI <i>0,83</i> · CPI <i>0,96</i></b>Avancement et coût mesurés par la valeur acquise</dd></div>
               <div class="metric"><dt class="mono">Écart planning</dt><dd><b><i>21</i> jours</b>Retard constaté sur le planning de référence</dd></div>
-              <div class="metric"><dt class="mono">Plan de rattrapage</dt><dd><b><i>+25</i> ressources</b>Renfort affecté aux zones en écart, jalons de contrôle posés</dd></div>
+              <div class="metric"><dt class="mono">Plan de rattrapage</dt><dd><b><i>+25</i> ressources</b>Renfort affecté aux zones en écart</dd></div>
               <div class="metric"><dt class="mono">Mon rôle</dt><dd><b>Pilotage OPC</b>Ordonnancement, relevés, analyse des écarts, reporting</dd></div>
             </dl>
           </article>
@@ -670,9 +794,9 @@
           <article class="fiche rv" id="cas-moex">
             <div class="fiche-top"><span class="fiche-ref mono">MOEX — Industriel</span><span class="fiche-statut">Mission réalisée · client anonymisé</span></div>
             <h3>Projet industriel — bureau d'études &amp; contrôle qualité</h3>
-            <p>Responsable du bureau d'études et du contrôle qualité au sein d'une entreprise de construction : vérification et visas des études d'exécution, contrôle de conformité des ouvrages réalisés et suivi documentaire qualité, jusqu'à la réception.</p>
+            <p>Responsable du bureau d'études et du contrôle qualité : visas des études d'exécution, contrôle de conformité des ouvrages, suivi documentaire jusqu'à la réception.</p>
             <dl class="metrics">
-              <div class="metric"><dt class="mono">Montant du projet</dt><dd><b><i>7</i> M MAD</b>Ordre de grandeur du projet suivi en études et contrôle qualité</dd></div>
+              <div class="metric"><dt class="mono">Montant du projet</dt><dd><b><i>7</i> M MAD</b>Projet suivi en études et contrôle qualité</dd></div>
               <div class="metric"><dt class="mono">Périmètre</dt><dd><b>Études d'exécution</b>Visas techniques et contrôle de conformité des ouvrages</dd></div>
               <div class="metric"><dt class="mono">Mon rôle</dt><dd><b>Responsable BE &amp; CQ</b>Bureau d'études et contrôle qualité de l'entreprise</dd></div>
             </dl>
@@ -681,7 +805,7 @@
           <article class="fiche rv">
             <div class="fiche-top"><span class="fiche-ref mono">Bureau d'études — Avant-projet détaillé</span><span class="fiche-statut">Étude multi-lots coordonnée</span></div>
             <h3>Bloc sanitaire scolaire 3 × 3 m</h3>
-            <p>Un dossier d'études complet — architecture, structure béton armé, VRD et assainissement, électricité, ventilation, menuiseries — chiffré en 10 lots. Les quantités sont calculées par un outil Python développé pour le projet, puis <strong>réconciliées entre les plans, le tableur et le calcul</strong>, tests de régression à l'appui.</p>
+            <p>Dossier d'études complet — architecture, structure, VRD, électricité — chiffré en 10 lots. Quantités calculées par un outil Python développé pour le projet, puis <strong>réconciliées entre plans, tableur et calcul</strong>.</p>
             <dl class="metrics">
               <div class="metric"><dt class="mono">Devis — 10 lots</dt><dd><b><span class="count" data-count="153908.30" data-decimals="2" data-group="1">153 908,30</span> <i>MAD TTC</i></b>122 149,45 MAD HT, aléas 5 %, TVA 20 %</dd></div>
               <div class="metric"><dt class="mono">Réconciliation</dt><dd><b>Écart <i>0,00</i> MAD</b>Plans = tableur = calcul Python, au centime</dd></div>
@@ -702,7 +826,7 @@
           <div class="xp">
             <article class="xp-row rv">
               <div class="xp-when mono">Depuis 2025</div>
-              <div><h3>Chef de Projet Senior OPC</h3><div class="xp-org">Bureau d'ingénierie</div><p>Ordonnancement, pilotage et coordination de chantiers. Suivi OPC de l'opération résidentielle de 108 villas : avancement par zones, indicateurs SPI / CPI, analyse des écarts et plans de rattrapage.</p></div>
+              <div><h3>Chef de Projet Senior OPC</h3><div class="xp-org">Bureau d'ingénierie</div><p>Suivi OPC de l'opération de 108 villas : avancement par zones, SPI / CPI, plans de rattrapage.</p></div>
             </article>
             <article class="xp-row rv">
               <div class="xp-when mono">2024 — 2025</div>
@@ -714,15 +838,15 @@
             </article>
             <article class="xp-row rv">
               <div class="xp-when mono">2021 — 2024</div>
-              <div><h3>Ingénieur Projets</h3><div class="xp-org">Entreprise de construction</div><p>À la suite de MY INGR : conduite et suivi de projets de construction, de la préparation à la réception des travaux.</p></div>
+              <div><h3>Ingénieur Projets</h3><div class="xp-org">Entreprise de construction</div><p>Conduite et suivi de projets de construction, de la préparation à la réception.</p></div>
             </article>
             <article class="xp-row rv">
               <div class="xp-when mono">2017 — 2021</div>
-              <div><h3>Fondateur &amp; Directeur technique</h3><div class="xp-org">MY INGR s.a.r.l — bureau d'études fondé</div><p>Études de structures en béton armé et charpente métallique, plans d'exécution, notes de calcul et assistance technique à la maîtrise d'ouvrage. Offre de services intégrant la technologie BIM Autodesk dès 2019.</p></div>
+              <div><h3>Fondateur &amp; Directeur technique</h3><div class="xp-org">MY INGR s.a.r.l — bureau d'études fondé</div><p>Structures béton armé et charpente métallique, plans d'exécution, notes de calcul, assistance à la maîtrise d'ouvrage. Offre BIM Autodesk dès 2019.</p></div>
             </article>
             <article class="xp-row rv">
               <div class="xp-when mono">2013 — 2016</div>
-              <div><h3>Technicien Supérieur</h3><div class="xp-org">Entreprise de construction</div><p>Début de parcours sur le terrain : suivi de chantier et appui technique aux équipes d'exécution.</p></div>
+              <div><h3>Technicien Supérieur</h3><div class="xp-org">Entreprise de construction</div><p>Suivi de chantier et appui technique aux équipes d'exécution.</p></div>
             </article>
           </div>
           <dl class="facts rv">
@@ -740,28 +864,28 @@
           <div class="sec-head rv">
             <p class="sec-kicker mono">Expertise</p>
             <h2>Quatre domaines,<br />une preuve chacun</h2>
-            <p class="sec-sub">Chaque domaine est rattaché à <strong>la réalisation qui le démontre</strong> dans ce portfolio — rien de plus, rien de moins.</p>
+            <p class="sec-sub">Chaque domaine, rattaché à <strong>la réalisation qui le démontre</strong>.</p>
           </div>
           <div class="dom-grid rv">
             <div class="dom">
               <h3><span>01 —</span> OPC</h3>
-              <p>Ordonnancement, planning d'exécution et chemin critique, suivi par indicateurs de valeur acquise, plans de rattrapage chiffrés et dimensionnés.</p>
-              <span class="preuve"><b>Preuve —</b> opération résidentielle de 108 villas : SPI 0,83 / CPI 0,96, retard de 21 jours objectivé, renfort de 25 ressources. <a href="#cas-residentiel">Voir la fiche</a></span>
+              <p>Planning d'exécution, chemin critique, suivi par valeur acquise, plans de rattrapage dimensionnés.</p>
+              <span class="preuve"><b>Preuve —</b> 108 villas : SPI 0,83 / CPI 0,96, 21 jours objectivés, +25 ressources. <a href="#cas-residentiel">Voir la fiche</a></span>
             </div>
             <div class="dom">
               <h3><span>02 —</span> AMO</h3>
-              <p>Assistance au maître d'ouvrage : appui technique, études, relation clients et aide à la décision, en direction d'un bureau d'études.</p>
-              <span class="preuve"><b>Preuve —</b> MY INGR s.a.r.l, bureau fondé et dirigé de 2017 à 2021 : structures BA et charpente, AMO, offre BIM dès 2019.</span>
+              <p>Appui technique au maître d'ouvrage et aide à la décision, en direction d'un bureau d'études.</p>
+              <span class="preuve"><b>Preuve —</b> MY INGR, bureau fondé et dirigé (2017–2021) : structures, AMO, offre BIM dès 2019.</span>
             </div>
             <div class="dom">
               <h3><span>03 —</span> MOEX</h3>
-              <p>Maîtrise d'œuvre d'exécution : visas des études d'exécution, contrôle de conformité et contrôle qualité des ouvrages, jusqu'à la réception.</p>
-              <span class="preuve"><b>Preuve —</b> projet industriel de l'ordre de 7 M MAD : responsabilité du bureau d'études et du contrôle qualité. <a href="#cas-moex">Voir la fiche</a></span>
+              <p>Visas des études d'exécution, contrôle de conformité et qualité, jusqu'à la réception.</p>
+              <span class="preuve"><b>Preuve —</b> projet industriel ≈ 7 M MAD : bureau d'études et contrôle qualité. <a href="#cas-moex">Voir la fiche</a></span>
             </div>
             <div class="dom">
               <h3><span>04 —</span> Coordination BIM</h3>
-              <p>Modélisation Revit, fédération et clash detection Navisworks, contrôle Solibri, automatisation Dynamo, processus ISO 19650 et environnement de données commun.</p>
-              <span class="preuve"><b>Preuve —</b> offre de technologie BIM Autodesk proposée aux clients de MY INGR dès 2019 ; Navisworks, Solibri, Dynamo et ISO 19650 présentés comme compétences déclarées.</span>
+              <p>Revit, Navisworks, Solibri, Dynamo, processus ISO 19650.</p>
+              <span class="preuve"><b>Preuve —</b> offre BIM Autodesk chez MY INGR dès 2019 ; compétences déclarées.</span>
             </div>
           </div>
           <div class="outils rv">
@@ -779,7 +903,7 @@
         <div class="wrap">
           <p class="sec-kicker mono rv">Contact</p>
           <h2 class="rv">Travaillons<br /><span class="thin">ensemble.</span></h2>
-          <p class="rv">Pour une mission OPC, AMO, MOEX ou de coordination BIM — marché public ou privé — contact direct, sans intermédiaire.</p>
+          <p class="rv">Une mission OPC, AMO, MOEX ou BIM ? Contact direct, sans intermédiaire.</p>
           <div class="convert rv">
             <a class="btn btn-solid" href="mailto:d.yassine.chliyeh@gmail.com?subject=Recrutement%20-%20Poste%20OPC%20%2F%20BIM&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20d%27un%20poste%20OPC%20%2F%20BIM.%0A">Me contacter par email</a>
             <a class="btn btn-wa" href="https://wa.me/212661757248?text=Bonjour%20Yassine%2C%20je%20vous%20contacte%20au%20sujet%20d%27une%20mission%20OPC%20%2F%20BIM." target="_blank" rel="noopener">WhatsApp pro</a>
@@ -787,7 +911,7 @@
           <form class="cform rv" id="contactForm" novalidate>
             <div class="cform-head">
               <h3>Formulaire recruteur</h3>
-              <p>Décrivez la mission et vos coordonnées. À l'envoi, votre messagerie s'ouvre avec un email prérempli adressé à <strong>d.yassine.chliyeh@gmail.com</strong> : vous relisez, puis vous envoyez.</p>
+              <p>Décrivez la mission : à l'envoi, votre messagerie s'ouvre avec un email prérempli vers <strong>d.yassine.chliyeh@gmail.com</strong>.</p>
             </div>
             <div class="cform-grid">
               <div class="field">
