@@ -73,10 +73,10 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 @media(max-width:900px){.topbar-cta{display:none}}
 @media(max-width:900px){.topbar-in{flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 6px;min-height:0}.brand{font-size:14.5px}.brand span{display:none}nav.main{width:100%;flex-wrap:wrap;gap:0 2px;margin:0 -4px}nav.main a{white-space:nowrap;padding:8px 9px;font-size:13px;min-height:40px}section[id],div[id]{scroll-margin-top:118px}}
 
-/* ZELLIGE — touche traditionnelle marocaine, coin supérieur gauche du hero : étoiles à huit branches (khatam) vert zellige et doré champagne, en fondu diagonal pour ne jamais couvrir le texte, la photo ni le menu */
-.zellige-corner{position:absolute;top:0;left:0;width:280px;height:280px;z-index:0;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(135deg,#000 0%,#000 32%,transparent 72%);mask-image:linear-gradient(135deg,#000 0%,#000 32%,transparent 72%)}
+/* ZELLIGE TRADITIONNEL AUTHENTIQUE — petit coin supérieur gauche du hero uniquement : khatam étoile à 8 branches, pièces coupées main aux couleurs vraies du zellige marocain (vert émeraude, turquoise, bleu cobalt, blanc ivoire, touche dorée légère), joints fins entre pièces et léger reflet d'émail. Taille réduite, opacité atténuée et fondu diagonal précoce : il reste cantonné au coin et ne couvre jamais le badge, le texte, la photo ni le menu (placé dans le hero, sous le contenu, hero-in au-dessus). */
+.zellige-corner{position:absolute;top:0;left:0;width:176px;height:176px;z-index:0;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.6) 30%,transparent 66%);mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.6) 30%,transparent 66%)}
 .hero-in{position:relative;z-index:1}
-@media(max-width:900px){.zellige-corner{width:180px;height:180px;opacity:.42}}
+@media(max-width:900px){.zellige-corner{width:118px;height:118px;opacity:.45;-webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.55) 28%,transparent 62%);mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.55) 28%,transparent 62%)}}
 
 /* HERO — 61,8 texte / 38,2 portrait */
 .hero{position:relative;overflow:hidden;background:linear-gradient(rgba(184,192,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,192,200,.045) 1px,transparent 1px),radial-gradient(55% 60% at 85% 20%,rgba(210,177,110,.07) 0%,rgba(210,177,110,0) 60%),var(--noir);background-size:89px 89px,89px 89px,auto,auto;display:flex}
@@ -304,29 +304,70 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <main>
 <!-- HERO -->
 <div class="hero page active" id="accueil">
-  <svg class="zellige-corner" aria-hidden="true" focusable="false" viewBox="0 0 280 280" preserveAspectRatio="none">
+  <svg class="zellige-corner" aria-hidden="true" focusable="false" viewBox="0 0 324 324" preserveAspectRatio="xMinYMin slice">
     <defs>
-      <pattern id="zellige-tile" width="72" height="72" patternUnits="userSpaceOnUse">
-        <rect width="72" height="72" fill="#0D2B1F"/>
-        <g fill="#175239" stroke="#D2B16E" stroke-width=".8">
-          <rect x="-8" y="-8" width="16" height="16" transform="rotate(45 0 0)"/>
-          <rect x="64" y="-8" width="16" height="16" transform="rotate(45 72 0)"/>
-          <rect x="-8" y="64" width="16" height="16" transform="rotate(45 0 72)"/>
-          <rect x="64" y="64" width="16" height="16" transform="rotate(45 72 72)"/>
+      <linearGradient id="z-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9E63"/><stop offset=".45" stop-color="#147045"/><stop offset="1" stop-color="#0B3D24"/></linearGradient>
+      <linearGradient id="z-turq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FD1C2"/><stop offset=".5" stop-color="#2AA198"/><stop offset="1" stop-color="#14706B"/></linearGradient>
+      <linearGradient id="z-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E7BD6"/><stop offset=".5" stop-color="#204E9A"/><stop offset="1" stop-color="#122B5C"/></linearGradient>
+      <linearGradient id="z-ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEF7"/><stop offset=".55" stop-color="#F3ECD6"/><stop offset="1" stop-color="#DDD0AC"/></linearGradient>
+      <linearGradient id="z-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D48A"/><stop offset=".55" stop-color="#D2B16E"/><stop offset="1" stop-color="#A8843E"/></linearGradient>
+      <linearGradient id="z-honey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B85A"/><stop offset="1" stop-color="#9C6B14"/></linearGradient>
+      <filter id="z-enamel" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0" result="a"/><feComposite operator="in" in="a" in2="SourceGraphic"/></filter>
+      <pattern id="zellige-tile" width="108" height="108" patternUnits="userSpaceOnUse">
+        <!-- joint / ciment entre pièces -->
+        <rect width="108" height="108" fill="#CFC2A4"/>
+        <!-- fond : pièces turquoise d'entrelacs (sebka) -->
+        <rect x="1.5" y="1.5" width="105" height="105" fill="url(#z-turq)"/>
+        <!-- pièces ivoire en croix entre les octogones -->
+        <g fill="url(#z-ivory)" stroke="#CFC2A4" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M54 1.5 L66 14 L62 27 L46 27 L42 14 Z"/>
+          <path d="M54 106.5 L66 94 L62 81 L46 81 L42 94 Z"/>
+          <path d="M1.5 54 L14 42 L27 46 L27 62 L14 66 Z"/>
+          <path d="M106.5 54 L94 42 L81 46 L81 62 L94 66 Z"/>
         </g>
-        <rect x="19" y="19" width="34" height="34" transform="rotate(45 36 36)" fill="#256F52" stroke="#D2B16E" stroke-width="1.1"/>
-        <rect x="19" y="19" width="34" height="34" fill="#1C6A4C" stroke="#D2B16E" stroke-width="1.1"/>
-        <rect x="28.5" y="28.5" width="15" height="15" transform="rotate(45 36 36)" fill="#D2B16E" opacity=".9"/>
-        <circle cx="36" cy="36" r="3.2" fill="#F3F0E8"/>
-        <g fill="#3FA08A">
-          <rect x="32" y="-4" width="8" height="8" transform="rotate(45 36 0)"/>
-          <rect x="-4" y="32" width="8" height="8" transform="rotate(45 0 36)"/>
-          <rect x="68" y="32" width="8" height="8" transform="rotate(45 72 36)"/>
-          <rect x="32" y="68" width="8" height="8" transform="rotate(45 36 72)"/>
+        <!-- octogone central vert émeraude, pièce maîtresse -->
+        <polygon points="38,27 70,27 81,38 81,70 70,81 38,81 27,70 27,38" fill="url(#z-green)" stroke="#CFC2A4" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- reflet d'émail sur l'octogone -->
+        <polygon points="38,27 70,27 81,38 60,38 46,50 27,52 27,38" fill="#fff" opacity=".13"/>
+        <!-- khatam : étoile à huit branches = deux carrés superposés, doré léger + ivoire -->
+        <g stroke="#CFC2A4" stroke-width="1.7" stroke-linejoin="round">
+          <rect x="39" y="39" width="30" height="30" fill="url(#z-gold)"/>
+          <rect x="39" y="39" width="30" height="30" transform="rotate(45 54 54)" fill="url(#z-gold)"/>
+          <rect x="44.5" y="44.5" width="19" height="19" fill="url(#z-ivory)"/>
+          <rect x="44.5" y="44.5" width="19" height="19" transform="rotate(45 54 54)" fill="url(#z-ivory)"/>
         </g>
+        <circle cx="54" cy="54" r="6.2" fill="url(#z-blue)" stroke="#CFC2A4" stroke-width="1.6"/>
+        <circle cx="52.2" cy="52.2" r="1.9" fill="#fff" opacity=".75"/>
+        <!-- losanges bleu cobalt aux quatre coins (quart d'étoile partagée entre tuiles) -->
+        <g fill="url(#z-blue)" stroke="#CFC2A4" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M0 0 L27 0 L27 10 L14 14 L10 27 L0 27 Z"/>
+          <path d="M108 0 L81 0 L81 10 L94 14 L98 27 L108 27 Z"/>
+          <path d="M0 108 L27 108 L27 98 L14 94 L10 81 L0 81 Z"/>
+          <path d="M108 108 L81 108 L81 98 L94 94 L98 81 L108 81 Z"/>
+        </g>
+        <g fill="url(#z-ivory)" stroke="#CFC2A4" stroke-width="1.5">
+          <rect x="-6" y="-6" width="12" height="12" transform="rotate(45 0 0)"/>
+          <rect x="102" y="-6" width="12" height="12" transform="rotate(45 108 0)"/>
+          <rect x="-6" y="102" width="12" height="12" transform="rotate(45 0 108)"/>
+          <rect x="102" y="102" width="12" height="12" transform="rotate(45 108 108)"/>
+        </g>
+        <!-- petites pièces miel/dorées aux jonctions -->
+        <g fill="url(#z-honey)" stroke="#CFC2A4" stroke-width="1.5">
+          <rect x="22.5" y="22.5" width="9" height="9" transform="rotate(45 27 27)"/>
+          <rect x="76.5" y="22.5" width="9" height="9" transform="rotate(45 81 27)"/>
+          <rect x="22.5" y="76.5" width="9" height="9" transform="rotate(45 27 81)"/>
+          <rect x="76.5" y="76.5" width="9" height="9" transform="rotate(45 81 81)"/>
+        </g>
+        <!-- micro-reflets d'émail sur les pièces de coin -->
+        <path d="M2 2 L20 2 L10 10 Z" fill="#fff" opacity=".18"/>
+        <path d="M106 2 L88 2 L98 10 Z" fill="#fff" opacity=".14"/>
       </pattern>
     </defs>
-    <rect width="280" height="280" fill="url(#zellige-tile)"/>
+    <rect width="324" height="324" fill="#CFC2A4"/>
+    <rect width="324" height="324" fill="url(#zellige-tile)"/>
+    <!-- voile d'émail : texture fine et brillance irrégulière, comme une vraie glaçure -->
+    <rect width="324" height="324" fill="#fff" opacity=".07" filter="url(#z-enamel)"/>
+    <rect width="324" height="324" fill="url(#zellige-tile)" opacity=".06" transform="translate(1.2,1.2)"/>
   </svg>
   <div class="wrap hero-in">
     <div class="hero-grid">
