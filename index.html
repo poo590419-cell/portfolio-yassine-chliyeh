@@ -693,6 +693,83 @@
       .rv-d1 { transition-delay: 0.15s; }
       .rv-d2 { transition-delay: 0.3s; }
     </style>
+    <style>
+      /* ================================================================
+         ÉQUILIBRE & MOUVEMENT VISIBLE — retouche finale demandée
+         · Fond presque blanc conservé (#FDFBF8 / #FFFFFF), air conservé
+         · Règle d'or φ partout : hero 38,2 / 61,8, profil 61,8 / 38,2,
+           espacements 10 · 16 · 26 · 42 · 68 · 110 · 178
+         · Animations douces MAIS visibles : entrées franches au scroll
+           (26 px, fondu 1 s), flottement lent des deux portraits,
+           halo pastel du hero qui respire, compteurs animés (JS)
+         · prefers-reduced-motion : tout est coupé par la couche de base
+         ================================================================ */
+
+      /* ---------- HERO équilibré : un écran plein, photo et texte
+         centrés verticalement, partage d'or 38,2 / 61,8 ---------- */
+      .hero {
+        min-height: calc(100vh - 60px);
+        min-height: calc(100svh - 60px);
+        display: flex;
+        background:
+          radial-gradient(46% 58% at 18% 46%, rgba(126, 151, 166, 0.10) 0%, rgba(126, 151, 166, 0) 64%),
+          radial-gradient(34% 40% at 88% 14%, rgba(207, 198, 178, 0.12) 0%, rgba(207, 198, 178, 0) 66%),
+          var(--papier);
+        background-size: 130% 130%, 130% 130%, auto;
+        animation: heroRespire 16s ease-in-out infinite alternate;
+      }
+      @keyframes heroRespire {
+        from { background-position: 0% 40%, 100% 0%, 0 0; }
+        to   { background-position: 30% 60%, 70% 26%, 0 0; }
+      }
+      .hero-in { align-items: center; padding: 42px 26px 68px; }
+      .hero-grid { grid-template-columns: 38.2fr 61.8fr; gap: 68px; align-items: center; }
+      .hero-photo { align-items: center; padding: 0; animation: flotte 7s ease-in-out infinite alternate; }
+      .hero-founder {
+        height: min(62vh, 600px); height: min(62svh, 600px);
+        animation: heroIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes flotte { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+      .hero-text > * { animation-duration: 1s; }
+      @media (max-width: 900px) {
+        .hero { min-height: 0; }
+        .hero-in { padding: 26px 20px 68px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+        .hero-founder { height: min(46vh, 430px); height: min(46svh, 430px); }
+      }
+
+      /* ---------- entrées au scroll : douces mais bien visibles ---------- */
+      .rv { transform: translateY(26px); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+      .rv-l { transform: translateX(-42px); }
+      .rv-r { transform: translateX(42px); }
+      .rv-l.in, .rv-r.in { transform: none; }
+      .rv-d1 { transition-delay: 0.16s; }
+      .rv-d2 { transition-delay: 0.32s; }
+      @media (max-width: 900px) {
+        .rv-l, .rv-r { transform: translateY(26px); }
+        .rv-l.in, .rv-r.in { transform: none; }
+      }
+
+      /* ---------- photo assise (page 2) : flottement lent retrouvé ---------- */
+      .profil-photo img { animation: profilFloat 8s ease-in-out infinite alternate; }
+      .profil-grid { grid-template-columns: 61.8fr 38.2fr; gap: 68px; }
+      @media (max-width: 900px) { .profil-grid { grid-template-columns: 1fr; gap: 42px; } }
+
+      /* ---------- micro-mouvements : boutons, domaines, étiquettes ---------- */
+      .btn { transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s; }
+      .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(104, 128, 142, 0.22); }
+      .btn-ghost:hover { transform: translateY(-3px); }
+      .btn-wa:hover { transform: translateY(-3px); }
+      .dom { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+      .dom:hover { transform: translateY(-6px); }
+      .tags span { transition: background 0.3s, color 0.3s, transform 0.3s; }
+      .tags span:hover { background: #EAF0F2; color: var(--encre); transform: translateY(-2px); }
+      .metric dd b { transition: color 0.3s; }
+      .xp-row { transition: background 0.35s; }
+      .xp-row:hover { background: rgba(126, 151, 166, 0.05); }
+      nav.main a { transition: color 0.25s; }
+      nav.main a::after { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
   </head>
 
   <body>
@@ -905,13 +982,13 @@
           <h2 class="rv">Travaillons<br /><span class="thin">ensemble.</span></h2>
           <p class="rv">Une mission OPC, AMO, MOEX ou BIM ? Contact direct, sans intermédiaire.</p>
           <div class="convert rv">
-            <a class="btn btn-solid" href="mailto:d.yassine.chliyeh@gmail.com?subject=Recrutement%20-%20Poste%20OPC%20%2F%20BIM&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20d%27un%20poste%20OPC%20%2F%20BIM.%0A">Me contacter par email</a>
+            <a class="btn btn-solid" href="mailto:sig.chliyeh.yassine@gmail.com?subject=Recrutement%20-%20Poste%20OPC%20%2F%20BIM&amp;body=Bonjour%20Yassine%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20d%27un%20poste%20OPC%20%2F%20BIM.%0A">Me contacter par email</a>
             <a class="btn btn-wa" href="https://wa.me/212661757248?text=Bonjour%20Yassine%2C%20je%20vous%20contacte%20au%20sujet%20d%27une%20mission%20OPC%20%2F%20BIM." target="_blank" rel="noopener">WhatsApp pro</a>
           </div>
           <form class="cform rv" id="contactForm" novalidate>
             <div class="cform-head">
               <h3>Formulaire recruteur</h3>
-              <p>Décrivez la mission : à l'envoi, votre messagerie s'ouvre avec un email prérempli vers <strong>d.yassine.chliyeh@gmail.com</strong>.</p>
+              <p>Décrivez la mission : à l'envoi, votre messagerie s'ouvre avec un email prérempli vers <strong>sig.chliyeh.yassine@gmail.com</strong>.</p>
             </div>
             <div class="cform-grid">
               <div class="field">
@@ -959,9 +1036,9 @@
             <a class="btn btn-ghost" href="data:application/octet-stream;base64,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ts82q/6wFbx3We3Vm1Zz29msWyNXpEAKRX3o9RuuutV8O6Xv/P8DmDpjxAplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL1N1YnR5cGUgL1R5cGUxCi9UeXBlIC9Gb250Cj4+CmVuZG9iago5IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL1N1YnR5cGUgL1R5cGUxCi9UeXBlIC9Gb250Cj4+CmVuZG9iagoxMCAwIG9iago8PAovRm9udCA8PC9GMSA3IDAgUgovRjIgOCAwIFI+PgovUHJvY1NldCBbL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSV0KPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Gb250IDw8L0YxIDcgMCBSCi9GMiA4IDAgUgovRjMgOSAwIFI+PgovUHJvY1NldCBbL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSV0KPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMTExNDU0MzBaKQo+PgplbmRvYmoKeHJlZgowIDEzCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDUgMDAwMDAgbiAKMDAwMDAwMDI4NiAwMDAwMCBuIAowMDAwMDAyODE1IDAwMDAwIG4gCjAwMDAwMDI4OTYgMDAwMDAgbiAKMDAwMDAwMzY2MSAwMDAwMCBuIAowMDAwMDAzNzYzIDAwMDAwIG4gCjAwMDAwMDM4NjAgMDAwMDAgbiAKMDAwMDAwMzk2NSAwMDAwMCBuIAowMDAwMDA0MDYzIDAwMDAwIG4gCjAwMDAwMDQxNzEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSAxMyAvUm9vdCAyIDAgUiA+PgpzdGFydHhyZWYKNDIyNwolJUVPRgo=" download="CV-Yassine-Chliyeh-BIM.pdf">CV — Angle BIM ↓</a>
           </div>
           <div class="contact-rows rv">
-            <a class="contact-row" href="mailto:d.yassine.chliyeh@gmail.com">
+            <a class="contact-row" href="mailto:sig.chliyeh.yassine@gmail.com">
               <span class="cr-label">Email</span>
-              <span class="cr-val mail">d.yassine.chliyeh@gmail.com</span>
+              <span class="cr-val mail">sig.chliyeh.yassine@gmail.com</span>
             </a>
             <a class="contact-row" href="tel:+212661757248">
               <span class="cr-label">Téléphone</span>
@@ -1101,9 +1178,9 @@
           var body = "Bonjour Yassine,\n\n" + msg + "\n\n—\nNom : " + name +
                      "\nEntreprise : " + company + "\nEmail : " + email +
                      "\nType de mission : " + type + "\n\nMessage envoyé depuis le formulaire du portfolio.";
-          feedback.innerHTML = "<strong>Formulaire valide.</strong> Votre messagerie s'ouvre avec l'email prérempli vers d.yassine.chliyeh@gmail.com — pensez à cliquer sur « Envoyer » dans votre messagerie pour finaliser. Si rien ne s'ouvre, écrivez directement à d.yassine.chliyeh@gmail.com.";
+          feedback.innerHTML = "<strong>Formulaire valide.</strong> Votre messagerie s'ouvre avec l'email prérempli vers sig.chliyeh.yassine@gmail.com — pensez à cliquer sur « Envoyer » dans votre messagerie pour finaliser. Si rien ne s'ouvre, écrivez directement à sig.chliyeh.yassine@gmail.com.";
           feedback.hidden = false;
-          window.location.href = "mailto:d.yassine.chliyeh@gmail.com?subject=" +
+          window.location.href = "mailto:sig.chliyeh.yassine@gmail.com?subject=" +
             encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         });
       })();
