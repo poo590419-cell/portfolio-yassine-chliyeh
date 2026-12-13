@@ -56,18 +56,7 @@ main .page.active{display:block;min-height:calc(100vh - 65px);min-height:calc(10
 .hero.page.active{display:flex}
 nav.main a.active{color:var(--ivoire)}
 nav.main a.active::after{transform:scaleX(1)}
-.pager{display:flex;justify-content:space-between;gap:13px;width:100%;margin-top:55px;padding-top:26px;border-top:1px solid var(--ligne)}
-.pager-link{display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;border:1px solid var(--ligne);padding:14px 20px;min-height:56px;min-width:170px;border-radius:2px;transition:border-color .25s,background .25s}
-.pager-link:hover{border-color:var(--ligne-or);background:rgba(210,177,110,.05)}
-.pager-next{margin-left:auto;text-align:right;align-items:flex-end}
-.pager-dir{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:600}
-.pager-name{font-size:16px;font-weight:700}
-.ecran-clair .pager{border-top-color:#D8D2C2}
-.ecran-clair .pager-link{border-color:#D8D2C2}
-.ecran-clair .pager-link:hover{border-color:#8C734E;background:rgba(140,115,78,.06)}
-.ecran-clair .pager-dir{color:#8C734E}
-.contact .pager{margin-top:34px}
-@media(max-width:640px){.pager{flex-direction:column}.pager-link{min-width:0}.pager-next{margin-left:0}}
+
 
 /* NAV */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(16,20,24,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
@@ -635,19 +624,6 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
   var labels={accueil:"Accueil",profil:"Profil",capacites:"Capacités",references:"Références",methode:"Méthode",parcours:"Parcours",outils:"Outils",cv:"CV",contact:"Contact"};
   var navLinks=[].slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
   function label(id){return labels[id]||id}
-  /* Boutons précédent / suivant générés en bas de chaque page */
-  pages.forEach(function(pg,i){
-    var wrap=pg.querySelector(".wrap");
-    if(!wrap)return;
-    var pager=document.createElement("nav");
-    pager.className="pager";
-    pager.setAttribute("aria-label","Navigation entre les pages");
-    var html="";
-    if(i>0){var prev=pages[i-1];html+='<a class="pager-link" href="#'+prev.id+'"><span class="pager-dir">← Page précédente</span><span class="pager-name">'+label(prev.id)+'</span></a>'}
-    if(i<pages.length-1){var next=pages[i+1];html+='<a class="pager-link pager-next" href="#'+next.id+'"><span class="pager-dir">Page suivante →</span><span class="pager-name">'+label(next.id)+'</span></a>'}
-    pager.innerHTML=html;
-    wrap.appendChild(pager);
-  });
   /* Affiche la page tout de suite : bascule d'affichage + retour instantané en haut. */
   function show(id){
     var target=document.getElementById(id);
