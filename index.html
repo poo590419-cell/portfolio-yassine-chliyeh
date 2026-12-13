@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#101418" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
 <style>
 :root{
   --noir:#101418; --ardoise:#252D35; --ardoise-2:#1A2027;
@@ -35,8 +35,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--noir);color:var(--ivoire);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:var(--noir);color:var(--ivoire);font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mono{font-family:"Manrope",system-ui,sans-serif;font-weight:600;letter-spacing:.08em}
 .serif-i{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -52,6 +52,26 @@ section[id],div[id]{scroll-margin-top:80px}
 .rv-d1.in{animation-delay:.08s}.rv-d2.in{animation-delay:.16s}
 @keyframes rvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.in{animation:none}*{transition:none!important;animation:none!important}}
+
+/* PAGES — navigation par clic : une seule page affichée à la fois, aucun défilement entre sections */
+.page{display:none}
+.page.active{display:block;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);animation:pageIn .45s cubic-bezier(.22,1,.36,1) both}
+.hero.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+nav.main a.active{color:var(--ivoire)}
+nav.main a.active::after{transform:scaleX(1)}
+.pager{display:flex;justify-content:space-between;gap:13px;width:100%;margin-top:55px;padding-top:26px;border-top:1px solid var(--ligne)}
+.pager-link{display:flex;flex-direction:column;justify-content:center;gap:2px;text-decoration:none;border:1px solid var(--ligne);padding:14px 20px;min-height:56px;min-width:170px;border-radius:2px;transition:border-color .25s,background .25s}
+.pager-link:hover{border-color:var(--ligne-or);background:rgba(210,177,110,.05)}
+.pager-next{margin-left:auto;text-align:right;align-items:flex-end}
+.pager-dir{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:600}
+.pager-name{font-size:16px;font-weight:700}
+.ecran-clair .pager{border-top-color:#D8D2C2}
+.ecran-clair .pager-link{border-color:#D8D2C2}
+.ecran-clair .pager-link:hover{border-color:#8C734E;background:rgba(140,115,78,.06)}
+.ecran-clair .pager-dir{color:#8C734E}
+.contact .pager{margin-top:34px}
+@media(max-width:640px){.pager{flex-direction:column}.pager-link{min-width:0}.pager-next{margin-left:0}}
 
 /* NAV */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(16,20,24,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
@@ -283,7 +303,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 }
 @media print{.topbar,.cform,.mobile-cta{display:none!important}.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#000;padding-bottom:0!important}}
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.page{display:block!important}</style></noscript>
 </head>
 <body>
 <header class="topbar">
@@ -297,7 +317,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </header>
 <main>
 <!-- HERO -->
-<div class="hero" id="accueil">
+<div class="hero page active" id="accueil">
   <div class="wrap hero-in">
     <div class="hero-grid">
       <div class="hero-text">
@@ -327,7 +347,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </div>
 
 <!-- 01 PROFIL -->
-<section class="ecran" id="profil">
+<section class="ecran page" id="profil">
   <div class="wrap">
     <div class="profil-grid">
       <figure class="profil-photo rv">
@@ -362,7 +382,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 02 CAPACITÉS -->
-<section class="ecran ecran-alt" id="capacites">
+<section class="ecran ecran-alt page" id="capacites">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">02 — Capacités de pilotage</p>
@@ -380,7 +400,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 03 RÉFÉRENCES -->
-<section class="ecran ecran-clair" id="references">
+<section class="ecran ecran-clair page" id="references">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">03 — Références &amp; études de cas</p>
@@ -427,7 +447,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 04 MÉTHODE -->
-<section class="ecran" id="methode">
+<section class="ecran page" id="methode">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">04 — Méthode de pilotage</p>
@@ -446,7 +466,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 05 PARCOURS -->
-<section class="ecran ecran-alt" id="parcours">
+<section class="ecran ecran-alt page" id="parcours">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">05 — Parcours professionnel</p>
@@ -471,7 +491,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 06 OUTILS -->
-<section class="ecran" id="outils">
+<section class="ecran page" id="outils">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">06 — Outils &amp; environnement technique</p>
@@ -489,7 +509,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 07 CV TÉLÉCHARGEABLES -->
-<section class="ecran ecran-alt" id="cv">
+<section class="ecran ecran-alt page" id="cv">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="sec-kicker mono">07 — CV téléchargeables</p>
@@ -530,7 +550,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </section>
 
 <!-- 08 CONTACT -->
-<div class="contact" id="contact">
+<div class="contact page" id="contact">
   <div class="wrap">
     <p class="sec-kicker mono rv">08 — Contact recruteur</p>
     <h2 class="rv">Parlons de votre <em>prochain projet.</em></h2>
@@ -612,6 +632,55 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
     feedback.hidden=false;
     window.location.href="mailto:sig.chliyeh.yassine@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   });
+})();
+</script>
+<script>
+/* Navigation par pages : un clic affiche une page, les autres restent masquées — aucun défilement entre sections. */
+(function(){
+  var pages=[].slice.call(document.querySelectorAll("main .page"));
+  if(!pages.length)return;
+  var labels={accueil:"Accueil",profil:"Profil",capacites:"Capacités",references:"Références",methode:"Méthode",parcours:"Parcours",outils:"Outils",cv:"CV",contact:"Contact"};
+  var navLinks=[].slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
+  function label(id){return labels[id]||id}
+  /* Boutons précédent / suivant générés en bas de chaque page */
+  pages.forEach(function(pg,i){
+    var wrap=pg.querySelector(".wrap");
+    if(!wrap)return;
+    var pager=document.createElement("nav");
+    pager.className="pager";
+    pager.setAttribute("aria-label","Navigation entre les pages");
+    var html="";
+    if(i>0){var prev=pages[i-1];html+='<a class="pager-link" href="#'+prev.id+'"><span class="pager-dir">← Page précédente</span><span class="pager-name">'+label(prev.id)+'</span></a>'}
+    if(i<pages.length-1){var next=pages[i+1];html+='<a class="pager-link pager-next" href="#'+next.id+'"><span class="pager-dir">Page suivante →</span><span class="pager-name">'+label(next.id)+'</span></a>'}
+    pager.innerHTML=html;
+    wrap.appendChild(pager);
+  });
+  function show(id,focus){
+    var target=document.getElementById(id);
+    if(!target||pages.indexOf(target)===-1){target=pages[0];id=target.id}
+    pages.forEach(function(pg){pg.classList.toggle("active",pg===target)});
+    navLinks.forEach(function(a){
+      var on=a.getAttribute("href")==="#"+id;
+      a.classList.toggle("active",on);
+      if(on){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}
+    });
+    document.title=label(id)+" · Yassine Chliyeh — Portfolio";
+    window.scrollTo({top:0,left:0,behavior:"instant"});
+    target.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+    if(focus){target.setAttribute("tabindex","-1");target.focus({preventScroll:true})}
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    var target=document.getElementById(id);
+    if(!target||pages.indexOf(target)===-1)return;
+    e.preventDefault();
+    if(window.history&&history.pushState){history.pushState(null,"","#"+id)}
+    show(id,true);
+  });
+  window.addEventListener("hashchange",function(){show((location.hash||"").slice(1)||"accueil",false)});
+  show((location.hash||"").slice(1)||"accueil",false);
 })();
 </script>
 </body>
