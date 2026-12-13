@@ -73,6 +73,11 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 @media(max-width:900px){.topbar-cta{display:none}}
 @media(max-width:900px){.topbar-in{flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 6px;min-height:0}.brand{font-size:14.5px}.brand span{display:none}nav.main{width:100%;flex-wrap:wrap;gap:0 2px;margin:0 -4px}nav.main a{white-space:nowrap;padding:8px 9px;font-size:13px;min-height:40px}section[id],div[id]{scroll-margin-top:118px}}
 
+/* ZELLIGE — touche traditionnelle marocaine, coin supérieur gauche du hero : étoiles à huit branches (khatam) vert zellige et doré champagne, en fondu diagonal pour ne jamais couvrir le texte, la photo ni le menu */
+.zellige-corner{position:absolute;top:0;left:0;width:280px;height:280px;z-index:0;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(135deg,#000 0%,#000 32%,transparent 72%);mask-image:linear-gradient(135deg,#000 0%,#000 32%,transparent 72%)}
+.hero-in{position:relative;z-index:1}
+@media(max-width:900px){.zellige-corner{width:180px;height:180px;opacity:.42}}
+
 /* HERO — 61,8 texte / 38,2 portrait */
 .hero{position:relative;overflow:hidden;background:linear-gradient(rgba(184,192,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,192,200,.045) 1px,transparent 1px),radial-gradient(55% 60% at 85% 20%,rgba(210,177,110,.07) 0%,rgba(210,177,110,0) 60%),var(--noir);background-size:89px 89px,89px 89px,auto,auto;display:flex}
 .hero-in{flex:1;display:flex;flex-direction:column;width:100%;padding:55px 34px 55px}
@@ -299,6 +304,30 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <main>
 <!-- HERO -->
 <div class="hero page active" id="accueil">
+  <svg class="zellige-corner" aria-hidden="true" focusable="false" viewBox="0 0 280 280" preserveAspectRatio="none">
+    <defs>
+      <pattern id="zellige-tile" width="72" height="72" patternUnits="userSpaceOnUse">
+        <rect width="72" height="72" fill="#0D2B1F"/>
+        <g fill="#175239" stroke="#D2B16E" stroke-width=".8">
+          <rect x="-8" y="-8" width="16" height="16" transform="rotate(45 0 0)"/>
+          <rect x="64" y="-8" width="16" height="16" transform="rotate(45 72 0)"/>
+          <rect x="-8" y="64" width="16" height="16" transform="rotate(45 0 72)"/>
+          <rect x="64" y="64" width="16" height="16" transform="rotate(45 72 72)"/>
+        </g>
+        <rect x="19" y="19" width="34" height="34" transform="rotate(45 36 36)" fill="#256F52" stroke="#D2B16E" stroke-width="1.1"/>
+        <rect x="19" y="19" width="34" height="34" fill="#1C6A4C" stroke="#D2B16E" stroke-width="1.1"/>
+        <rect x="28.5" y="28.5" width="15" height="15" transform="rotate(45 36 36)" fill="#D2B16E" opacity=".9"/>
+        <circle cx="36" cy="36" r="3.2" fill="#F3F0E8"/>
+        <g fill="#3FA08A">
+          <rect x="32" y="-4" width="8" height="8" transform="rotate(45 36 0)"/>
+          <rect x="-4" y="32" width="8" height="8" transform="rotate(45 0 36)"/>
+          <rect x="68" y="32" width="8" height="8" transform="rotate(45 72 36)"/>
+          <rect x="32" y="68" width="8" height="8" transform="rotate(45 36 72)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="280" height="280" fill="url(#zellige-tile)"/>
+  </svg>
   <div class="wrap hero-in">
     <div class="hero-grid">
       <div class="hero-text">
