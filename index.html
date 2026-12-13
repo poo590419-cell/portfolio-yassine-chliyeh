@@ -34,7 +34,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:auto;overflow-x:clip}
 body{margin:0;background:var(--noir);color:var(--ivoire);font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .mono{font-family:"Manrope",system-ui,sans-serif;font-weight:600;letter-spacing:.08em}
 .serif-i{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic}
@@ -48,16 +48,12 @@ ul{padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 section[id],div[id]{scroll-margin-top:80px}
 .rv{opacity:1;transform:none}
-.rv.in{animation:rvIn .8s cubic-bezier(.22,1,.36,1) both}
-.rv-d1.in{animation-delay:.08s}.rv-d2.in{animation-delay:.16s}
-@keyframes rvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.in{animation:none}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* PAGES — navigation par clic : une seule page affichée à la fois, aucun défilement entre sections */
-.page{display:none}
-.page.active{display:block;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);animation:pageIn .45s cubic-bezier(.22,1,.36,1) both}
+/* PAGES — navigation par clic : une seule page affichée à la fois, changement immédiat, sans animation ni défilement */
+main .page{display:none}
+main .page.active{display:block;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px)}
 .hero.page.active{display:flex}
-@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 nav.main a.active{color:var(--ivoire)}
 nav.main a.active::after{transform:scaleX(1)}
 .pager{display:flex;justify-content:space-between;gap:13px;width:100%;margin-top:55px;padding-top:26px;border-top:1px solid var(--ligne)}
@@ -116,10 +112,7 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 .hero-faits span{font-size:12.5px;color:var(--gris-2);line-height:1.5;display:block}
 .hero-photo{display:flex;align-items:flex-end;justify-content:center;position:relative;min-width:0}
 .hero-photo::before{content:"";position:absolute;inset:8% 0 0 12%;border:1px solid var(--ligne-or);pointer-events:none}
-.hero-founder{position:relative;height:min(64vh,620px);height:min(64svh,620px);width:auto;max-width:106%;object-fit:contain;object-position:bottom center;filter:contrast(1.03) drop-shadow(0 34px 50px rgba(0,0,0,.5));animation:heroIn 1s cubic-bezier(.22,1,.36,1) both}
-@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero-text>*{animation:heroIn .8s cubic-bezier(.22,1,.36,1) both}
-.hero-text>*:nth-child(2){animation-delay:.08s}.hero-text>*:nth-child(3){animation-delay:.16s}.hero-text>*:nth-child(4){animation-delay:.24s}.hero-text>*:nth-child(5){animation-delay:.3s}.hero-text>*:nth-child(6){animation-delay:.38s}.hero-text>*:nth-child(7){animation-delay:.46s}.hero-text>*:nth-child(8){animation-delay:.54s}.hero-text>*:nth-child(9){animation-delay:.62s}
+.hero-founder{position:relative;height:min(64vh,620px);height:min(64svh,620px);width:auto;max-width:106%;object-fit:contain;object-position:bottom center;filter:contrast(1.03) drop-shadow(0 34px 50px rgba(0,0,0,.5))}
 @media(max-width:900px){.hero{min-height:0}.hero-in{padding:13px 21px 42px}.hero-grid{grid-template-columns:1fr;gap:8px}.hero-photo{order:-1}.hero-photo::before{inset:3% 18% 0}.hero-founder{height:min(27vh,230px);height:min(27svh,230px)}
 .hero-text{display:flex;flex-direction:column}
 .hero-cible{order:1;margin-bottom:16px;font-size:10.5px;padding:7px 11px;line-height:1.5}
@@ -635,7 +628,7 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 })();
 </script>
 <script>
-/* Navigation par pages : un clic affiche une page, les autres restent masquées — aucun défilement entre sections. */
+/* Navigation par pages : un clic affiche IMMÉDIATEMENT la page demandée, les autres sont masquées — aucun défilement, aucune animation d'attente. */
 (function(){
   var pages=[].slice.call(document.querySelectorAll("main .page"));
   if(!pages.length)return;
@@ -655,7 +648,8 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
     pager.innerHTML=html;
     wrap.appendChild(pager);
   });
-  function show(id,focus){
+  /* Affiche la page tout de suite : bascule d'affichage + retour instantané en haut. */
+  function show(id){
     var target=document.getElementById(id);
     if(!target||pages.indexOf(target)===-1){target=pages[0];id=target.id}
     pages.forEach(function(pg){pg.classList.toggle("active",pg===target)});
@@ -665,9 +659,26 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
       if(on){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}
     });
     document.title=label(id)+" · Yassine Chliyeh — Portfolio";
-    window.scrollTo({top:0,left:0,behavior:"instant"});
+    window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
     target.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
-    if(focus){target.setAttribute("tabindex","-1");target.focus({preventScroll:true})}
+    return id;
+  }
+  /* La page s'affiche d'abord ; la mise à jour de l'adresse vient ensuite et ne peut jamais bloquer le clic (iframe sandboxée : pushState peut échouer, on l'ignore). */
+  function go(id){
+    var shown=show(id);
+    try{
+      if(window.history&&history.pushState){history.pushState(null,"","#"+shown)}
+    }catch(err){
+      try{history.replaceState(null,"","#"+shown)}catch(e2){}
+    }
+    try{
+      var target=document.getElementById(shown);
+      target.setAttribute("tabindex","-1");
+      target.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }catch(err2){}
   }
   document.addEventListener("click",function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
@@ -676,11 +687,10 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
     var target=document.getElementById(id);
     if(!target||pages.indexOf(target)===-1)return;
     e.preventDefault();
-    if(window.history&&history.pushState){history.pushState(null,"","#"+id)}
-    show(id,true);
+    go(id);
   });
-  window.addEventListener("hashchange",function(){show((location.hash||"").slice(1)||"accueil",false)});
-  show((location.hash||"").slice(1)||"accueil",false);
+  window.addEventListener("hashchange",function(){show((location.hash||"").slice(1)||"accueil")});
+  show((location.hash||"").slice(1)||"accueil");
 })();
 </script>
 </body>
