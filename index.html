@@ -78,8 +78,15 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 .hero-in{position:relative;z-index:1}
 @media(max-width:900px){.zellige-corner{width:118px;height:118px;opacity:.45;-webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.55) 28%,transparent 62%);mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.55) 28%,transparent 62%)}}
 
+/* ZELLIGE — fond de tout le portfolio : le même motif traditionnel authentique (khatam, sebka, couleurs vraies) posé en couche fixe derrière tout le contenu, fortement voilé par un dégradé sombre pour que le texte reste parfaitement lisible ; les fonds des sections deviennent légèrement translucides pour laisser transparaître le motif sans jamais gêner la lecture. */
+.zellige-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.zellige-bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.34;filter:saturate(.82)}
+.zellige-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,rgba(16,20,24,.22),rgba(16,20,24,.52) 78%)}
+main{position:relative;z-index:1}
+@media(max-width:900px){.zellige-bg svg{opacity:.27}}
+
 /* HERO — 61,8 texte / 38,2 portrait */
-.hero{position:relative;overflow:hidden;background:linear-gradient(rgba(184,192,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,192,200,.045) 1px,transparent 1px),radial-gradient(55% 60% at 85% 20%,rgba(210,177,110,.07) 0%,rgba(210,177,110,0) 60%),var(--noir);background-size:89px 89px,89px 89px,auto,auto;display:flex}
+.hero{position:relative;overflow:hidden;background:linear-gradient(rgba(184,192,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,192,200,.045) 1px,transparent 1px),radial-gradient(55% 60% at 85% 20%,rgba(210,177,110,.07) 0%,rgba(210,177,110,0) 60%),rgba(16,20,24,.84);background-size:89px 89px,89px 89px,auto,auto;display:flex}
 .hero-in{flex:1;display:flex;flex-direction:column;width:100%;padding:55px 34px 55px}
 .hero-grid{flex:1;display:grid;align-items:center;grid-template-columns:61.8fr 38.2fr;gap:55px;width:100%}
 .hero-cible{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);border:1px solid var(--ligne-or);padding:8px 14px;margin-bottom:34px}
@@ -128,8 +135,8 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 
 /* SECTIONS */
 .ecran{padding:var(--s6) 0}
-.ecran-alt{background:var(--ardoise-2)}
-.ecran-clair{background:var(--ivoire);color:var(--noir)}
+.ecran-alt{background:rgba(26,32,39,.87)}
+.ecran-clair{background:rgba(243,240,232,.94);color:var(--noir)}
 @media(max-width:860px){.ecran{padding:89px 0}}
 .sec-head{margin-bottom:55px;max-width:820px}
 .sec-kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:13px;display:flex;align-items:center;gap:13px}
@@ -215,7 +222,7 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 
 /* OUTILS */
 .outils-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ligne);border:1px solid var(--ligne)}
-.outil-cat{background:var(--ardoise-2);padding:34px}
+.outil-cat{background:rgba(26,32,39,.93);padding:34px}
 .outil-cat h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{border:1px solid rgba(184,192,200,.3);padding:8px 15px;font-size:14px;font-weight:500;border-radius:2px}
@@ -225,7 +232,7 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 
 /* CV TÉLÉCHARGEABLES */
 .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:21px}
-.cv-card{background:var(--noir);border:1px solid var(--ligne);padding:32px 30px 28px;position:relative;display:flex;flex-direction:column;transition:border-color .3s}
+.cv-card{background:rgba(16,20,24,.9);border:1px solid var(--ligne);padding:32px 30px 28px;position:relative;display:flex;flex-direction:column;transition:border-color .3s}
 .cv-card:hover{border-color:var(--ligne-or)}
 .cv-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--or)}
 .cv-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:12px}
@@ -237,7 +244,7 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 @media(max-width:760px){.cv-grid{grid-template-columns:1fr}.cv-card{padding:26px 21px}.cv-dl{align-self:stretch}}
 
 /* CONTACT */
-.contact{background:var(--ardoise);padding:89px 0 42px;border-top:1px solid var(--ligne)}
+.contact{background:rgba(37,45,53,.9);padding:89px 0 42px;border-top:1px solid var(--ligne)}
 @media(max-width:860px){.contact{padding:89px 0 34px}}
 .contact h2{font-size:clamp(38px,6.4vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.04;margin-bottom:21px}
 .contact h2 em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--or);text-transform:none;letter-spacing:0}
@@ -247,7 +254,7 @@ nav.main a:hover{color:var(--ivoire)} nav.main a:hover::after{transform:scaleX(1
 .btn-wa{background:#2E7D5B;color:#fff;border:1px solid #2E7D5B}
 .btn-wa:hover{background:#256A4C;border-color:#256A4C;transform:translateY(-2px)}
 .cv-note{font-size:13px;color:var(--gris-2);margin-bottom:55px}
-.cform{background:var(--noir);border:1px solid var(--ligne);padding:34px;margin-bottom:55px}
+.cform{background:rgba(16,20,24,.93);border:1px solid var(--ligne);padding:34px;margin-bottom:55px}
 .cform-head h3{font-size:22px;font-weight:700;margin-bottom:6px}
 .cform-head p{font-size:14.5px;color:var(--gris);font-weight:300;max-width:64ch;margin-bottom:26px}
 .cform-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 21px;margin-bottom:21px}
@@ -288,11 +295,66 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .field input,.field select,.field textarea{font-size:16px}
 .convert .btn,.cform-foot .btn{min-height:56px}
 }
-@media print{.topbar,.cform,.mobile-cta{display:none!important}.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#000;padding-bottom:0!important}}
+@media print{.topbar,.cform,.mobile-cta,.zellige-bg{display:none!important}.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#000;padding-bottom:0!important}}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}.page{display:block!important}</style></noscript>
 </head>
 <body>
+<!-- FOND ZELLIGE — motif traditionnel marocain authentique sur tout le portfolio, en couche fixe voilée derrière le contenu -->
+<div class="zellige-bg" aria-hidden="true">
+  <svg focusable="false" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="zb-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9E63"/><stop offset=".45" stop-color="#147045"/><stop offset="1" stop-color="#0B3D24"/></linearGradient>
+      <linearGradient id="zb-turq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FD1C2"/><stop offset=".5" stop-color="#2AA198"/><stop offset="1" stop-color="#14706B"/></linearGradient>
+      <linearGradient id="zb-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E7BD6"/><stop offset=".5" stop-color="#204E9A"/><stop offset="1" stop-color="#122B5C"/></linearGradient>
+      <linearGradient id="zb-ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEF7"/><stop offset=".55" stop-color="#F3ECD6"/><stop offset="1" stop-color="#DDD0AC"/></linearGradient>
+      <linearGradient id="zb-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D48A"/><stop offset=".55" stop-color="#D2B16E"/><stop offset="1" stop-color="#A8843E"/></linearGradient>
+      <linearGradient id="zb-honey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B85A"/><stop offset="1" stop-color="#9C6B14"/></linearGradient>
+      <pattern id="zb-tile" width="108" height="108" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+        <rect width="108" height="108" fill="#CFC2A4"/>
+        <rect x="1.5" y="1.5" width="105" height="105" fill="url(#zb-turq)"/>
+        <g fill="url(#zb-ivory)" stroke="#CFC2A4" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M54 1.5 L66 14 L62 27 L46 27 L42 14 Z"/>
+          <path d="M54 106.5 L66 94 L62 81 L46 81 L42 94 Z"/>
+          <path d="M1.5 54 L14 42 L27 46 L27 62 L14 66 Z"/>
+          <path d="M106.5 54 L94 42 L81 46 L81 62 L94 66 Z"/>
+        </g>
+        <polygon points="38,27 70,27 81,38 81,70 70,81 38,81 27,70 27,38" fill="url(#zb-green)" stroke="#CFC2A4" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="38,27 70,27 81,38 60,38 46,50 27,52 27,38" fill="#fff" opacity=".13"/>
+        <g stroke="#CFC2A4" stroke-width="1.7" stroke-linejoin="round">
+          <rect x="39" y="39" width="30" height="30" fill="url(#zb-gold)"/>
+          <rect x="39" y="39" width="30" height="30" transform="rotate(45 54 54)" fill="url(#zb-gold)"/>
+          <rect x="44.5" y="44.5" width="19" height="19" fill="url(#zb-ivory)"/>
+          <rect x="44.5" y="44.5" width="19" height="19" transform="rotate(45 54 54)" fill="url(#zb-ivory)"/>
+        </g>
+        <circle cx="54" cy="54" r="6.2" fill="url(#zb-blue)" stroke="#CFC2A4" stroke-width="1.6"/>
+        <circle cx="52.2" cy="52.2" r="1.9" fill="#fff" opacity=".75"/>
+        <g fill="url(#zb-blue)" stroke="#CFC2A4" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M0 0 L27 0 L27 10 L14 14 L10 27 L0 27 Z"/>
+          <path d="M108 0 L81 0 L81 10 L94 14 L98 27 L108 27 Z"/>
+          <path d="M0 108 L27 108 L27 98 L14 94 L10 81 L0 81 Z"/>
+          <path d="M108 108 L81 108 L81 98 L94 94 L98 81 L108 81 Z"/>
+        </g>
+        <g fill="url(#zb-ivory)" stroke="#CFC2A4" stroke-width="1.5">
+          <rect x="-6" y="-6" width="12" height="12" transform="rotate(45 0 0)"/>
+          <rect x="102" y="-6" width="12" height="12" transform="rotate(45 108 0)"/>
+          <rect x="-6" y="102" width="12" height="12" transform="rotate(45 0 108)"/>
+          <rect x="102" y="102" width="12" height="12" transform="rotate(45 108 108)"/>
+        </g>
+        <g fill="url(#zb-honey)" stroke="#CFC2A4" stroke-width="1.5">
+          <rect x="22.5" y="22.5" width="9" height="9" transform="rotate(45 27 27)"/>
+          <rect x="76.5" y="22.5" width="9" height="9" transform="rotate(45 81 27)"/>
+          <rect x="22.5" y="76.5" width="9" height="9" transform="rotate(45 27 81)"/>
+          <rect x="76.5" y="76.5" width="9" height="9" transform="rotate(45 81 81)"/>
+        </g>
+        <path d="M2 2 L20 2 L10 10 Z" fill="#fff" opacity=".18"/>
+        <path d="M106 2 L88 2 L98 10 Z" fill="#fff" opacity=".14"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="#CFC2A4"/>
+    <rect width="100%" height="100%" fill="url(#zb-tile)"/>
+  </svg>
+</div>
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#accueil">Yassine Chliyeh <span>— Pilotage Bâtiment</span> <i>· Marrakech</i></a>
